@@ -466,7 +466,7 @@ public final class PSAgentActivityMonitor: AgentActivityMonitoring, @unchecked S
             return kimiSessionWrite(cwd: cwd, home: home, root: installedHome)
         case "antigravity", "agy":
             let root = agent == "agy" ? "antigravity-cli" : "antigravity"
-            return newestModification(in: "\(home)/.gemini/\(root)/conversations")
+            return newestConversationWrite(in: "\(home)/.gemini/\(root)/conversations")
         case "bionic":
             return bionicSessionWrite(home: home)
         case "opencode", "opencode2":
@@ -528,6 +528,23 @@ public final class PSAgentActivityMonitor: AgentActivityMonitoring, @unchecked S
     static func isCodexAppServerCommand(_ command: String) -> Bool {
         agentName(for: command, agents: ["codex"]) == "codex"
             && commandHasToken(command, "app-server")
+    }
+
+    /// Newest write in a folder of SQLite conversation stores. Merely opening
+    /// one creates a fresh `-shm` and an empty `-wal`, so neither is a write.
+    static func newestConversationWrite(in directory: String) -> Date? {
+        let manager = FileManager.default
+        guard let names = try? manager.contentsOfDirectory(atPath: directory) else { return nil }
+        var newest: Date?
+        for name in names where !name.hasSuffix("-shm") {
+            let path = (directory as NSString).appendingPathComponent(name)
+            guard let attributes = try? manager.attributesOfItem(atPath: path),
+                  let date = attributes[.modificationDate] as? Date
+            else { continue }
+            if name.hasSuffix("-wal"), (attributes[.size] as? NSNumber)?.intValue == 0 { continue }
+            if newest.map({ date > $0 }) ?? true { newest = date }
+        }
+        return newest
     }
 
     static func newestSqliteStoreWrite(in directory: String, basename: String) -> Date? {
