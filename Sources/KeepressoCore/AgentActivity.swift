@@ -1,4 +1,5 @@
 import Foundation
+import SQLite3
 
 /// One detected AI-agent CLI session (a `claude`, `codex`, ... process running
 /// in a terminal), with the CPU its process subtree is currently burning.
@@ -510,6 +511,16 @@ public final class PSAgentActivityMonitor: AgentActivityMonitoring, @unchecked S
         }
     }
 
+    /// OpenCode's `serve` process outlives its sessions. Unlike an
+    /// evidence-only host it keeps CPU from its children, so a long command
+    /// that writes nothing to the database still counts as work.
+    static func isSharedServer(agent: String, command: String) -> Bool {
+        switch agent {
+        case "opencode", "opencode2": return commandHasToken(command, "serve")
+        default: return false
+        }
+    }
+
     static func commandHasToken(_ command: String, _ token: String) -> Bool {
         command.split(whereSeparator: \.isWhitespace).contains { $0 == token }
     }
@@ -536,13 +547,48 @@ public final class PSAgentActivityMonitor: AgentActivityMonitoring, @unchecked S
         environment: [String: String] = ProcessInfo.processInfo.environment
     ) -> Date? {
         if let override = environment["OPENCODE_DATA_DIR"], !override.isEmpty {
-            return newestSqliteStoreWrite(in: override, basename: "opencode.db")
+            return opencodeSessionWrite(in: override)
         }
         let candidates = [
             "\(home)/.local/share/opencode",
             "\(home)/Library/Application Support/opencode",
         ]
-        return candidates.compactMap { newestSqliteStoreWrite(in: $0, basename: "opencode.db") }.max()
+        return candidates.compactMap { opencodeSessionWrite(in: $0) }.max()
+    }
+
+    /// An idle OpenCode server rewrites its model catalog into the same
+    /// database every few minutes. A write made at that moment is housekeeping,
+    /// not agent work.
+    static func opencodeSessionWrite(in directory: String) -> Date? {
+        guard let written = newestSqliteStoreWrite(in: directory, basename: "opencode.db")
+        else { return nil }
+        let database = (directory as NSString).appendingPathComponent("opencode.db")
+        if let refreshed = opencodeCatalogRefresh(database: database),
+           abs(written.timeIntervalSince(refreshed)) <= catalogWriteTolerance {
+            return nil
+        }
+        return written
+    }
+
+    static let catalogWriteTolerance: TimeInterval = 2
+
+    /// When OpenCode last stored its model catalog, or `nil` when the database
+    /// can't be read or has no such row. The connection is read-only.
+    static func opencodeCatalogRefresh(database: String) -> Date? {
+        var handle: OpaquePointer?
+        defer { sqlite3_close(handle) }
+        guard sqlite3_open_v2(database, &handle, SQLITE_OPEN_READONLY, nil) == SQLITE_OK
+        else { return nil }
+        var statement: OpaquePointer?
+        defer { sqlite3_finalize(statement) }
+        let query = "SELECT max(time_updated) FROM kv "
+            + "WHERE key >= 'models-dev:' AND key < 'models-dev;'"
+        guard sqlite3_prepare_v2(handle, query, -1, &statement, nil) == SQLITE_OK,
+              sqlite3_step(statement) == SQLITE_ROW,
+              sqlite3_column_type(statement, 0) == SQLITE_INTEGER
+        else { return nil }
+        let milliseconds = sqlite3_column_int64(statement, 0)
+        return Date(timeIntervalSince1970: TimeInterval(milliseconds) / 1000)
     }
 
     static func kiloStoreWrite(
@@ -1053,9 +1099,14 @@ public final class PSAgentActivityMonitor: AgentActivityMonitoring, @unchecked S
             .sorted()
             .compactMap { pid in
                 guard let sample = byPid[pid], let agent = matched[pid] else { return nil }
+                // A background server's own CPU spikes while idle, so only the
+                // tool processes under it count.
+                let ownIdleCPU = isSharedServer(agent: agent, command: sample.command)
+                    ? sample.pcpu : 0
                 return AgentSession(
                     pid: pid, agent: agent, tty: sample.tty,
-                    cpuPercent: evidenceOnly.contains(pid) ? 0 : subtreeCPU(of: pid),
+                    cpuPercent: evidenceOnly.contains(pid)
+                        ? 0 : max(subtreeCPU(of: pid) - ownIdleCPU, 0),
                     origin: evidenceOnly.contains(pid) ? .ide : nil,
                     evidenceOnly: evidenceOnly.contains(pid))
             }

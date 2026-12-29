@@ -1,5 +1,6 @@
 import Testing
 import Foundation
+import SQLite3
 @testable import KeepressoCore
 
 private final class FakeAgentActivity: AgentActivityMonitoring {
@@ -299,6 +300,72 @@ private let bionicHostCommand =
     state = AgentActivityTrigger.step(
         state, sample: 40, freshEvidence: false, evidenceOnly: true)
     #expect(!state.isWorking)
+}
+
+@Test(arguments: ["opencode", "opencode2"])
+func opencodeServerIgnoresItsOwnCPU(agent: String) {
+    typealias Sample = PSAgentActivityMonitor.ProcessSample
+    let samples: [Sample] = [
+        Sample(pid: 10, ppid: 1, pcpu: 40.0, tty: nil,
+               command: "/Users/x/.local/bin/\(agent) serve --service"),
+    ]
+    let sessions = PSAgentActivityMonitor.sessions(from: samples)
+    #expect(sessions.map(\.agent) == [agent])
+    #expect(sessions.map(\.cpuPercent) == [0])
+    #expect(sessions.map(\.evidenceOnly) == [false])
+}
+
+@Test func opencodeServerStillCountsItsToolProcesses() {
+    typealias Sample = PSAgentActivityMonitor.ProcessSample
+    let samples: [Sample] = [
+        Sample(pid: 10, ppid: 1, pcpu: 40.0, tty: nil, command: "opencode serve --service"),
+        Sample(pid: 11, ppid: 10, pcpu: 0.0, tty: nil, command: "opencode-pty daemon"),
+        Sample(pid: 12, ppid: 11, pcpu: 30.0, tty: nil, command: "swift build"),
+    ]
+    #expect(PSAgentActivityMonitor.sessions(from: samples).map(\.cpuPercent) == [30])
+}
+
+@Test func opencodeTerminalSessionKeepsItsOwnCPU() {
+    typealias Sample = PSAgentActivityMonitor.ProcessSample
+    let samples: [Sample] = [
+        Sample(pid: 10, ppid: 1, pcpu: 40.0, tty: "s001", command: "opencode"),
+    ]
+    #expect(PSAgentActivityMonitor.sessions(from: samples).map(\.cpuPercent) == [40])
+}
+
+/// A real SQLite store holding one catalog row, last written at `modified`.
+private func opencodeStore(catalogAt: Date, modified: Date) throws -> String {
+    let directory = FileManager.default.temporaryDirectory
+        .appendingPathComponent("opencode-\(UUID().uuidString)", isDirectory: true)
+    try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    let database = directory.appendingPathComponent("opencode.db").path
+    var handle: OpaquePointer?
+    defer { sqlite3_close(handle) }
+    #expect(sqlite3_open(database, &handle) == SQLITE_OK)
+    let milliseconds = Int64(catalogAt.timeIntervalSince1970 * 1000)
+    let script = "CREATE TABLE kv (key TEXT PRIMARY KEY, value TEXT, time_updated INTEGER);"
+        + "INSERT INTO kv VALUES ('models-dev:v10:catalog', '{}', \(milliseconds));"
+    #expect(sqlite3_exec(handle, script, nil, nil, nil) == SQLITE_OK)
+    try FileManager.default.setAttributes(
+        [.modificationDate: modified], ofItemAtPath: database)
+    return directory.path
+}
+
+@Test func opencodeCatalogRefreshIsNotAgentWork() throws {
+    let refreshed = Date(timeIntervalSince1970: 1_800_000_000)
+    let directory = try opencodeStore(catalogAt: refreshed, modified: refreshed)
+    defer { try? FileManager.default.removeItem(atPath: directory) }
+    #expect(PSAgentActivityMonitor.opencodeStoreWrite(
+        environment: ["OPENCODE_DATA_DIR": directory]) == nil)
+}
+
+@Test func opencodeWriteAfterACatalogRefreshIsAgentWork() throws {
+    let refreshed = Date(timeIntervalSince1970: 1_800_000_000)
+    let written = refreshed.addingTimeInterval(30)
+    let directory = try opencodeStore(catalogAt: refreshed, modified: written)
+    defer { try? FileManager.default.removeItem(atPath: directory) }
+    #expect(PSAgentActivityMonitor.opencodeStoreWrite(
+        environment: ["OPENCODE_DATA_DIR": directory]) == written)
 }
 
 @Test func sessionsSurviveAPpidCycleFromRacedPSOutput() {
