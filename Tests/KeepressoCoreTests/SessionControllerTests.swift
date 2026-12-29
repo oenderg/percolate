@@ -418,7 +418,7 @@ func dimLeavesAPlayingVideoAlone(type: String) {
 }
 
 @MainActor
-@Test func lidShutWithNoExternalDarkensThePanelAndKeyboard() {
+@Test func lidShutWithNoExternalDarkensThePanelAndLeavesKeyboardToMacOS() {
     let clock = Clock()
     let brightness = FakeBrightness(level: 0.7, keyboardLevel: 0.4)
     let controller = SessionController(assertions: FakeAssertions(), brightness: brightness, now: { clock.now })
@@ -427,7 +427,8 @@ func dimLeavesAPlayingVideoAlone(type: String) {
 
     controller.reconcile(display: .lidShutNoExternal)
     #expect(brightness.level == 0)
-    #expect(brightness.keyboardLevel == 0)
+    #expect(brightness.keyboardLevel == 0.4)
+    #expect(brightness.setKeyboardLevels.isEmpty)
 
     controller.reconcile(display: .usable)
     #expect(brightness.level == 0.7)
@@ -737,7 +738,8 @@ private func makeController() -> (SessionController, FakeAssertions, Clock) {
     controller.reconcile(display: .lidShutNoExternal)
     #expect(fake.held == [.system, .display])
     #expect(brightness.level == 0)
-    #expect(brightness.keyboardLevel == 0)
+    #expect(brightness.keyboardLevel == 0.4)
+    #expect(brightness.setKeyboardLevels.isEmpty)
 
     clock.advance(601)
     controller.reconcile(systemIdleSeconds: 601, display: .unknown)
@@ -747,6 +749,7 @@ private func makeController() -> (SessionController, FakeAssertions, Clock) {
     controller.reconcile(display: .usable)
     #expect(brightness.level == 0.7)
     #expect(brightness.keyboardLevel == 0.4)
+    #expect(brightness.setKeyboardLevels.isEmpty)
     #expect(fake.held == [.system, .display])
 }
 
@@ -770,7 +773,8 @@ private func makeController() -> (SessionController, FakeAssertions, Clock) {
     clock.advance(120)
     controller.reconcile(systemIdleSeconds: 120, display: .lidShutNoExternal)
     #expect(brightness.setLevels.isEmpty)
-    #expect(brightness.keyboardLevel == 0)
+    #expect(brightness.keyboardLevel == 0.5)
+    #expect(brightness.setKeyboardLevels.isEmpty)
     #expect(activity.pokeCount == openLidPokes)
     #expect(assertions.held == [.system, .display])
 
@@ -863,7 +867,7 @@ func zeroBrightnessReleasesDisplayProtectionDuringSafetyPause(thermal: Bool) {
 }
 
 @MainActor
-@Test func clamshellForcesBuiltInPanelAndKeyboardDarkAndRestoresOnOpen() {
+@Test func clamshellForcesBuiltInPanelDarkAndLeavesKeyboardToMacOS() {
     let clock = Clock()
     let brightness = FakeBrightness(level: 0.7, keyboardLevel: 0.4)
     let fake = FakeAssertions()
@@ -873,31 +877,35 @@ func zeroBrightnessReleasesDisplayProtectionDuringSafetyPause(thermal: Bool) {
     #expect(brightness.level == 0.7)
     #expect(brightness.keyboardLevel == 0.4)
 
-    // Open-lid tick seeds the restore cache (required for correct keyboard
-    // restore when macOS has already zeroed keys before the clamshell tick).
+    // Open-lid tick seeds the panel restore cache.
     controller.reconcile(display: .usable)
 
+    // Clamshell: keep the display assertion for the external, zero the built-in
+    // panel. macOS owns keyboard lighting.
     controller.reconcile(display: .lidShutWithExternal)
     #expect(fake.held == [.system, .display])
     #expect(brightness.level == 0)
-    #expect(brightness.keyboardLevel == 0)
+    #expect(brightness.keyboardLevel == 0.4)
     let panelWrites = brightness.setLevels.count
     let keyWrites = brightness.setKeyboardLevels.count
 
+    // Still clamshell: no 1 Hz rewrite spam while levels stay at 0.
     controller.reconcile(display: .lidShutWithExternal)
     #expect(brightness.level == 0)
-    #expect(brightness.keyboardLevel == 0)
+    #expect(brightness.keyboardLevel == 0.4)
     #expect(brightness.setLevels.count == panelWrites)
     #expect(brightness.setKeyboardLevels.count == keyWrites)
 
     controller.reconcile(display: .unknown)
     #expect(fake.held == [.system, .display])
     #expect(brightness.level == 0)
-    #expect(brightness.keyboardLevel == 0)
+    #expect(brightness.keyboardLevel == 0.4)
 
+    // Lid opens: restore the panel without changing keyboard preferences.
     controller.reconcile(display: .usable)
     #expect(brightness.level == 0.7)
     #expect(brightness.keyboardLevel == 0.4)
+    #expect(brightness.setKeyboardLevels.isEmpty)
 }
 
 @MainActor
@@ -919,22 +927,22 @@ func zeroBrightnessReleasesDisplayProtectionDuringSafetyPause(thermal: Bool) {
     let brightness = FakeBrightness(level: 0.6, keyboardLevel: 0.3)
     let controller = SessionController(assertions: FakeAssertions(), brightness: brightness, now: { clock.now })
     controller.start(options: SleepPreventionOptions(preventSystemSleep: true, preventDisplaySleep: true))
-    // Open-lid sample first: restore targets come from last open, not a
-    // post-close zero (GitHub #13).
+    // Open-lid sample first: restore the panel when it leaves the display list.
     controller.reconcile(display: .usable)
     controller.reconcile(display: .lidShutWithExternal)
     #expect(brightness.level == 0)
-    #expect(brightness.keyboardLevel == 0)
+    #expect(brightness.keyboardLevel == 0.3)
 
     controller.stop()
     #expect(brightness.level == 0.6)
     #expect(brightness.keyboardLevel == 0.3)
+    #expect(brightness.setKeyboardLevels.isEmpty)
 }
 
 @MainActor
-@Test func clamshellKeyboardRestoreUsesLastOpenLevelNotPostCloseZero() {
-    // Hardware (#13): macOS zeros the keyboard on lid close before our first
-    // clamshell tick. Capturing that live 0 and restoring it left keys dark.
+@Test func clamshellDoesNotOverwriteNativeKeyboardRestore() {
+    // macOS zeros the keyboard on lid close. Keepresso must not persist that
+    // darkness as a manual brightness or mute preference.
     let clock = Clock()
     let brightness = FakeBrightness(level: 0.7, keyboardLevel: 0.5)
     let controller = SessionController(assertions: FakeAssertions(), brightness: brightness, now: { clock.now })
@@ -947,26 +955,62 @@ func zeroBrightnessReleasesDisplayProtectionDuringSafetyPause(thermal: Bool) {
     controller.reconcile(display: .lidShutWithExternal)
     #expect(brightness.keyboardLevel == 0)
 
+    // Lid open: macOS chooses the current level, which can differ from before.
+    brightness.keyboardLevel = 0.6
     controller.reconcile(display: .usable)
-    #expect(brightness.keyboardLevel == 0.5)
+    #expect(brightness.keyboardLevel == 0.6)
+    #expect(brightness.setKeyboardLevels.isEmpty)
     #expect(brightness.level == 0.7)
 }
 
 @MainActor
-@Test func clamshellSkipsKeyboardForceWhenNeverSampledOpenAndAlreadyDark() {
-    let clock = Clock()
+@Test(arguments: [SessionController.DisplayReading.lidShutNoExternal, .lidShutWithExternal])
+func clamshellDaylightZeroDoesNotOverrideNativeKeyboardLightingOnOpen(closed: SessionController.DisplayReading) {
     let brightness = FakeBrightness(level: 0.7, keyboardLevel: 0)
-    let controller = SessionController(assertions: FakeAssertions(), brightness: brightness, now: { clock.now })
+    let controller = SessionController(assertions: FakeAssertions(), brightness: brightness)
     controller.start(options: SleepPreventionOptions(preventSystemSleep: true, preventDisplaySleep: true))
-    controller.reconcile(display: .lidShutWithExternal)
+    // In daylight, native automatic lighting legitimately reports zero.
+    controller.reconcile(display: .usable)
+    controller.reconcile(display: closed)
+
+    // The lid opens in darkness. macOS chooses the user's automatic level.
+    brightness.keyboardLevel = 0.4
+    controller.reconcile(display: .usable)
+    #expect(brightness.keyboardLevel == 0.4)
+    #expect(brightness.setKeyboardLevels.isEmpty)
+}
+
+@MainActor
+@Test(arguments: [SessionController.DisplayReading.lidShutNoExternal, .lidShutWithExternal])
+func clamshellDoesNotWriteKeyboardPreferencesOnCloseStopOrQuit(closed: SessionController.DisplayReading) {
+    let brightness = FakeBrightness(level: 0.7, keyboardLevel: 0.4)
+    let controller = SessionController(assertions: FakeAssertions(), brightness: brightness)
+    controller.start(options: SleepPreventionOptions(preventSystemSleep: true, preventDisplaySleep: true))
+    controller.reconcile(display: .usable)
+    // macOS darkens the keyboard before Keepresso sees the lid transition.
+    brightness.keyboardLevel = 0
+    controller.reconcile(display: closed)
+    #expect(brightness.setKeyboardLevels.isEmpty)
+    controller.restoreDisplayBrightness()
+    controller.stop()
     #expect(brightness.setKeyboardLevels.isEmpty)
     #expect(brightness.keyboardLevel == 0)
+}
 
-    // Opening must not write a spurious 0 over macOS's own restore.
-    brightness.keyboardLevel = 0.4 // macOS restored
+@MainActor
+@Test func clamshellStillHonorsKeyboardBacklightTurnedOffWhileOpen() {
+    let brightness = FakeBrightness(level: 0.7, keyboardLevel: 0.4)
+    let controller = SessionController(assertions: FakeAssertions(), brightness: brightness)
+    controller.start(options: SleepPreventionOptions(preventSystemSleep: true, preventDisplaySleep: true))
     controller.reconcile(display: .usable)
+
+    // An explicit off setting while the lid really is open remains valid.
+    brightness.keyboardLevel = 0
+    controller.reconcile(display: .usable)
+    controller.reconcile(display: .lidShutWithExternal)
+    controller.reconcile(display: .usable)
+    #expect(brightness.keyboardLevel == 0)
     #expect(brightness.setKeyboardLevels.isEmpty)
-    #expect(brightness.keyboardLevel == 0.4)
 }
 
 @MainActor
@@ -982,12 +1026,14 @@ func zeroBrightnessReleasesDisplayProtectionDuringSafetyPause(thermal: Bool) {
     brightness.supported = false
     controller.reconcile(display: .lidShutWithExternal)
     #expect(brightness.setLevels.last == 0)
-    #expect(brightness.keyboardLevel == 0)
+    #expect(brightness.keyboardLevel == 0.3)
+    #expect(brightness.setKeyboardLevels.isEmpty)
 
     brightness.supported = true
     controller.reconcile(display: .usable)
     #expect(brightness.level == 0.65)
     #expect(brightness.keyboardLevel == 0.3)
+    #expect(brightness.setKeyboardLevels.isEmpty)
 }
 
 @MainActor
