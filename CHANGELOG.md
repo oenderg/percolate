@@ -15,6 +15,7 @@ Versions follow [Semantic Versioning](https://semver.org).
 - Closing and reopening the lid no longer leaves the keyboard backlight off.
   Keyboard lighting is left to macOS (upstream PR 65, by sam-gurdus).
 - Preferences no longer goes blank when another window covers it.
+- A helper that is stuck waiting for approval can be removed from Preferences.
 
 ## [1.31.0] - 2026-12-04
 

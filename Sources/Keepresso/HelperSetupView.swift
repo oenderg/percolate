@@ -30,7 +30,13 @@ struct HelperStatusRows: View {
                 tint: .orange,
                 subtitle: "One step left, in System Settings: under General ▸ Login Items & Extensions (\u{201C}Login Items\u{201D} on older macOS), find Keepresso in the \u{201C}Allow in the Background\u{201D} list and turn its switch ON. macOS asks for your administrator password once; this updates by itself when you're done."
             ) {
-                Button("Open Login Items") { model.helper.openApprovalSettings() }
+                VStack(alignment: .trailing, spacing: 6) {
+                    Button("Open Login Items") { model.helper.openApprovalSettings() }
+                    // A registration can stay unapproved for good, for example
+                    // after the app's signature changes. Removing it is the way out.
+                    Button("Remove") { model.removeHelper() }
+                        .disabled(model.helperOperationInFlight)
+                }
             }
         default:
             SettingRow(
