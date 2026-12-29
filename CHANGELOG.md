@@ -16,6 +16,8 @@ Versions follow [Semantic Versioning](https://semver.org).
   Keyboard lighting is left to macOS (upstream PR 65, by sam-gurdus).
 - Preferences no longer goes blank when another window covers it.
 - A helper that is stuck waiting for approval can be removed from Preferences.
+- Opening an Antigravity conversation no longer counts as agent work. Only
+  writes to the conversation store do.
 
 ## [1.31.0] - 2026-12-04
 

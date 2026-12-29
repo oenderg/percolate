@@ -1210,3 +1210,26 @@ private func waitOffPool(_ semaphore: DispatchSemaphore) async -> Bool {
         }.start()
     }
 }
+
+@Test func openingAConversationStoreIsNotAgentWork() throws {
+    let directory = NSTemporaryDirectory() + "conversations-" + UUID().uuidString
+    let manager = FileManager.default
+    try manager.createDirectory(atPath: directory, withIntermediateDirectories: true)
+    defer { try? manager.removeItem(atPath: directory) }
+    let written = Date(timeIntervalSince1970: 1_000_000)
+    let opened = written.addingTimeInterval(600)
+
+    func file(_ name: String, bytes: Int, modified: Date) throws {
+        let path = directory + "/" + name
+        #expect(manager.createFile(atPath: path, contents: Data(count: bytes)))
+        try manager.setAttributes([.modificationDate: modified], ofItemAtPath: path)
+    }
+
+    try file("a.db", bytes: 4096, modified: written)
+    try file("a.db-shm", bytes: 32768, modified: opened)
+    try file("a.db-wal", bytes: 0, modified: opened)
+    #expect(PSAgentActivityMonitor.newestConversationWrite(in: directory) == written)
+
+    try file("a.db-wal", bytes: 4152, modified: opened)
+    #expect(PSAgentActivityMonitor.newestConversationWrite(in: directory) == opened)
+}
