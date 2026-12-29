@@ -57,7 +57,10 @@ struct PreferencesView: View {
         .tint(.keepressoBrew)
         .glassWindowBackground()
         .centersAndFrontsWindow()
-        .background(WindowVisibilityReader(isVisible: $windowVisible))
+        // Ignore occlusion: a covered window is still shown in Mission Control
+        // and window switchers, which would capture it empty. Closing or
+        // minimizing still unmounts the tabs.
+        .background(WindowVisibilityReader(isVisible: $windowVisible, ignoreOcclusion: true))
         .onChange(of: windowVisible) { _, visible in
             if visible {
                 model.helper.refresh()
