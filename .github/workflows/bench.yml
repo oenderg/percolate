@@ -16,11 +16,12 @@ env:
 
 jobs:
   mac:
-    name: Mac ${{ matrix.runner }}
+    name: Mac ${{ matrix.runner }} ${{ matrix.take }}
     strategy:
       fail-fast: false
       matrix:
-        runner: [xcode-27, macos-26]
+        runner: [xcode-27]
+        take: [2, 3]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
     steps:
@@ -36,7 +37,11 @@ jobs:
         run: swift test --skip HelperConnectionTests 2>&1 | tail -5
 
   linux-xcode:
-    name: Linux real Xcode (iDroid)
+    name: Linux real Xcode (iDroid) ${{ matrix.take }}
+    strategy:
+      fail-fast: false
+      matrix:
+        take: [2, 3]
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
     steps:
@@ -83,6 +88,20 @@ jobs:
           accept-apple-sdk-license: "true"
           install-swift: "true"
           deployment-target: "14.0"
+      # apple-cross only creates Bundle.module when it sees that exact text,
+      # and only bundles resources the manifest names.
+      - name: Work around implicit resources
+        run: |
+          sed -i 's/bundle: \.module/bundle: Bundle.module/' Sources/PercolateCore/Localization.swift
+          python3 - <<'PY'
+          import os, re
+          langs = sorted(d for d in os.listdir("Sources/PercolateCore") if d.endswith(".lproj"))
+          rules = ", ".join(f'.process("{d}")' for d in langs)
+          s = open("Package.swift").read()
+          s, n = re.subn(r'path: "Sources/PercolateCore"', f'path: "Sources/PercolateCore", resources: [{rules}]', s)
+          assert n == 1
+          open("Package.swift", "w").write(s)
+          PY
       - name: Build
         id: build
         uses: ShintoKosei/apple-cross-action/actions/build-xcodeproj@896591db19037a7ce7ddce045b992520d97e8e6a
