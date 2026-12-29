@@ -124,7 +124,9 @@ final class AppModel {
             return helperClient.sleepNow()
         })
         let endActor = SystemEndActionPerformer(systemSleeper: systemSleeper)
-        self.session = SessionController(reminder: notifier, endActor: endActor, brightness: brightnessBackend)
+        self.session = SessionController(
+            reminder: notifier, endActor: endActor, brightness: brightnessBackend,
+            assertionLister: CachingAssertionLister(inner: IOPMAssertionLister()))
         self.session.options = loaded.options
         self.session.reminderAfter = loaded.reminderAfter
         self.session.reminderRepeats = loaded.reminderRepeats

@@ -10,6 +10,8 @@ Versions follow [Semantic Versioning](https://semver.org).
 - An idle OpenCode background server (`opencode serve`) no longer keeps the
   Mac awake. Its own CPU spikes and its periodic model catalog refresh are
   ignored. Tool processes and session writes still count as work.
+- Dimming while idle no longer blacks out the built-in display while another
+  app, such as a video player, is keeping the display awake.
 
 ## [1.31.0] - 2026-12-04
 

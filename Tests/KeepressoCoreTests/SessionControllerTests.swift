@@ -338,6 +338,60 @@ private final class FakeBrightness: BrightnessControlling {
     #expect(brightness.level == 0.8)
 }
 
+private final class FakeAssertionLister: AssertionListing {
+    var held: [PowerAssertionInfo] = []
+    func current() -> [PowerAssertionInfo] { held }
+}
+
+private func hold(_ type: String, pid: Int32 = 1) -> PowerAssertionInfo {
+    PowerAssertionInfo(id: "\(pid)-\(type)", pid: pid, processName: "Player", type: type, name: "Video")
+}
+
+@MainActor
+@Test(arguments: ["PreventUserIdleDisplaySleep", "NoDisplaySleepAssertion"])
+func dimLeavesAPlayingVideoAlone(type: String) {
+    let clock = Clock()
+    let brightness = FakeBrightness(level: 0.8)
+    let lister = FakeAssertionLister()
+    let controller = SessionController(
+        assertions: FakeAssertions(), brightness: brightness, assertionLister: lister,
+        now: { clock.now })
+    controller.start(options: SleepPreventionOptions(
+        preventSystemSleep: true, preventDisplaySleep: true, dimDisplayAfter: 300, dimFloor: 0))
+
+    lister.held = [hold(type)]
+    controller.reconcile(systemIdleSeconds: 600)
+    #expect(brightness.level == 0.8)
+
+    lister.held = []
+    controller.reconcile(systemIdleSeconds: 601)
+    #expect(brightness.level == 0)
+
+    lister.held = [hold(type)]
+    controller.reconcile(systemIdleSeconds: 602)
+    #expect(brightness.level == 0.8)
+}
+
+@MainActor
+@Test func dimIgnoresItsOwnHoldAndSystemSleepHolds() {
+    let clock = Clock()
+    let brightness = FakeBrightness(level: 0.8)
+    let lister = FakeAssertionLister()
+    lister.held = [
+        hold("PreventUserIdleDisplaySleep", pid: ProcessInfo.processInfo.processIdentifier),
+        hold("PreventUserIdleSystemSleep"),
+        hold("NoIdleSleepAssertion"),
+    ]
+    let controller = SessionController(
+        assertions: FakeAssertions(), brightness: brightness, assertionLister: lister,
+        now: { clock.now })
+    controller.start(options: SleepPreventionOptions(
+        preventSystemSleep: true, preventDisplaySleep: true, dimDisplayAfter: 300, dimFloor: 0))
+
+    controller.reconcile(systemIdleSeconds: 300)
+    #expect(brightness.level == 0)
+}
+
 @MainActor
 @Test func lidShutWithNoExternalTakesOverFromTheIdleDim() {
     let clock = Clock()

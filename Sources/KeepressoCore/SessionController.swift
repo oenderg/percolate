@@ -163,6 +163,9 @@ public final class SessionController {
     private let activity: ActivitySimulating
     private let endActor: SessionEndActing
     private let brightness: BrightnessControlling
+    /// Other apps' power assertions, so the idle dim can leave a playing video
+    /// alone. `nil` means none are consulted.
+    private let assertionLister: AssertionListing?
     private let now: () -> Date
 
     private var lastActivityPokeAt: Date?
@@ -277,6 +280,7 @@ public final class SessionController {
         activity: ActivitySimulating = IOKitActivitySimulator(),
         endActor: SessionEndActing = SystemEndActionPerformer(),
         brightness: BrightnessControlling = NullBrightness(),
+        assertionLister: AssertionListing? = nil,
         now: @escaping () -> Date = Date.init
     ) {
         self.assertions = assertions
@@ -284,6 +288,7 @@ public final class SessionController {
         self.activity = activity
         self.endActor = endActor
         self.brightness = brightness
+        self.assertionLister = assertionLister
         self.now = now
     }
 
@@ -791,7 +796,8 @@ public final class SessionController {
         else { restorePanelBrightness(); return }
 
         guard let idle = systemIdleSeconds else { return }
-        if idle >= threshold {
+        // Watching a video sends no input, so idle time alone isn't enough.
+        if idle >= threshold, !displayHeldByAnotherApp() {
             if preDimLevel == nil, let current = brightness.currentBrightness() {
                 preDimLevel = current
                 lastOpenPanelLevel = current
@@ -802,6 +808,20 @@ public final class SessionController {
             }
         } else {
             restorePanelBrightness()
+        }
+    }
+
+    static let displayHoldTypes: Set<String> = [
+        "PreventUserIdleDisplaySleep", "NoDisplaySleepAssertion",
+    ]
+
+    /// Whether another process is asking for the display to stay on, as video
+    /// players, calls, and presentations do.
+    private func displayHeldByAnotherApp() -> Bool {
+        guard let assertionLister else { return false }
+        let own = ProcessInfo.processInfo.processIdentifier
+        return assertionLister.current().contains {
+            $0.pid != own && Self.displayHoldTypes.contains($0.type)
         }
     }
 
