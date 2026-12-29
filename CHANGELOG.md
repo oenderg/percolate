@@ -14,6 +14,7 @@ Versions follow [Semantic Versioning](https://semver.org).
   app, such as a video player, is keeping the display awake.
 - Closing and reopening the lid no longer leaves the keyboard backlight off.
   Keyboard lighting is left to macOS (upstream PR 65, by sam-gurdus).
+- Preferences no longer goes blank when another window covers it.
 
 ## [1.31.0] - 2026-12-04
 
