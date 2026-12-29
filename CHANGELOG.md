@@ -3,6 +3,14 @@
 All notable changes to Keepresso are documented here, grouped by release.
 Versions follow [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+### Fixed
+
+- An idle OpenCode background server (`opencode serve`) no longer keeps the
+  Mac awake. Its own CPU spikes and its periodic model catalog refresh are
+  ignored. Tool processes and session writes still count as work.
+
 ## [1.31.0] - 2026-12-04
 
 ### Added
