@@ -2,10 +2,10 @@
 
 WIDGET = {
     "Keep Awake": {"hu": "Ébren tartás", "es": "Mantener despierto", "fr": "Garder éveillé", "de": "Wach halten", "zh-Hans": "保持唤醒"},
-    "See and control whether Keepresso is keeping the Mac awake.": {"hu": "Nézze meg és vezérelje, hogy a Keepresso ébren tartja-e a Macet.", "es": "Consulta y controla si Keepresso mantiene el Mac despierto.", "fr": "Voyez et contrôlez si Keepresso garde le Mac éveillé.", "de": "Sieh und steuere, ob Keepresso den Mac wach hält.", "zh-Hans": "查看并控制 Keepresso 是否让 Mac 保持唤醒。"},
+    "See and control whether Percolate is keeping the Mac awake.": {"hu": "Nézze meg és vezérelje, hogy a Percolate ébren tartja-e a Macet.", "es": "Consulta y controla si Percolate mantiene el Mac despierto.", "fr": "Voyez et contrôlez si Percolate garde le Mac éveillé.", "de": "Sieh und steuere, ob Percolate den Mac wach hält.", "zh-Hans": "查看并控制 Percolate 是否让 Mac 保持唤醒。"},
     "Start or stop keeping the Mac awake.": {"hu": "Az ébrentartás indítása vagy leállítása.", "es": "Inicia o detén el mantener el Mac despierto.", "fr": "Démarrez ou arrêtez le maintien du Mac en éveil.", "de": "Starte oder stoppe das Wachhalten des Mac.", "zh-Hans": "开始或停止让 Mac 保持唤醒。"},
 
-    "Keepresso": {"hu": "Keepresso", "es": "Keepresso", "fr": "Keepresso", "de": "Keepresso", "zh-Hans": "Keepresso"},
+    "Percolate": {"hu": "Percolate", "es": "Percolate", "fr": "Percolate", "de": "Percolate", "zh-Hans": "Percolate"},
 
     "Brewing": {"hu": "Főzés", "es": "En marcha", "fr": "Infusion", "de": "Brüht", "zh-Hans": "运行中"},
     "Off": {"hu": "Ki", "es": "Desactivado", "fr": "Désactivé", "de": "Aus", "zh-Hans": "关闭"},

@@ -1,98 +1,90 @@
-name: Keepresso
+name: Percolate
 
 options:
-  bundleIdPrefix: sh.gyorgy
+  bundleIdPrefix: io.github.oenderg
   deploymentTarget:
     macOS: "14.0"
   createIntermediateGroups: true
   developmentRegion: en
 
 packages:
-  KeepressoCore:
+  PercolateCore:
     path: .
-  Sparkle:
-    url: https://github.com/sparkle-project/Sparkle
-    exactVersion: "2.10.1"
 
 targets:
-  Keepresso:
+  Percolate:
     type: application
     platform: macOS
     sources:
-      - path: Sources/Keepresso
+      - path: Sources/Percolate
         excludes:
-          - sh.gyorgy.keepresso.helper.plist
+          - io.github.oenderg.percolate.helper.plist
           - AgentSkill
       # The privileged helper's launchd plist. SMAppService.daemon(plistName:)
       # requires it at Contents/Library/LaunchDaemons inside the app bundle.
-      - path: Sources/Keepresso/sh.gyorgy.keepresso.helper.plist
+      - path: Sources/Percolate/io.github.oenderg.percolate.helper.plist
         buildPhase:
           copyFiles:
             destination: wrapper
             subpath: Contents/Library/LaunchDaemons
-      - path: Sources/Keepresso/AgentSkill
+      - path: Sources/Percolate/AgentSkill
         type: folder
         buildPhase: resources
     dependencies:
-      - package: KeepressoCore
-        product: KeepressoCore
-      - package: Sparkle
-        product: Sparkle
-      - target: KeepressoWidget
+      - package: PercolateCore
+        product: PercolateCore
+      - target: PercolateWidget
         embed: true
       # The command-line tool, copied into Contents/Helpers and signed with
       # the app so the one existing notarization covers it; the Homebrew cask
       # symlinks it onto PATH with a `binary` stanza. Not Contents/MacOS: on
-      # a case-insensitive filesystem `keepresso` there would overwrite the
-      # `Keepresso` app executable.
-      - target: keepresso-cli
+      # a case-insensitive filesystem `percolate` there would overwrite the
+      # `Percolate` app executable.
+      - target: percolate-cli
         embed: true
         codeSign: true
         copy:
           destination: wrapper
           subpath: Contents/Helpers
-      - target: keepresso-helper
+      - target: percolate-helper
         embed: true
         codeSign: true
         copy:
           destination: wrapper
           subpath: Contents/MacOS
-      - target: keepresso-mcp
+      - target: percolate-mcp
         embed: true
         codeSign: true
         copy:
           destination: wrapper
           subpath: Contents/Helpers
     info:
-      path: Sources/Keepresso/Info.plist
+      path: Sources/Percolate/Info.plist
       properties:
-        CFBundleName: Keepresso
-        CFBundleDisplayName: Keepresso
+        CFBundleName: Percolate
+        CFBundleDisplayName: Percolate
         CFBundleShortVersionString: "1.31.0"
-        CFBundleVersion: "48"
+        CFBundleVersion: "467"
         LSUIElement: true
         LSMinimumSystemVersion: "14.0"
         CFBundleLocalizations: [en, de, es, fr, it, hu, pt-BR, tr, ru, ja, ko, pl, uk, zh-Hans, zh-Hant]
         NSHumanReadableCopyright: "© 2026 Keepresso contributors. GNU GPL v3.0."
         CFBundleURLTypes:
-          - CFBundleURLName: sh.gyorgy.keepresso
-            CFBundleURLSchemes: [keepresso]
+          - CFBundleURLName: io.github.oenderg.percolate
+            CFBundleURLSchemes: [percolate]
         # Reading the joined Wi-Fi SSID (for Wi-Fi triggers) needs Location access.
-        NSLocationWhenInUseUsageDescription: "Keepresso reads Wi-Fi network names for your triggers and to find the hotspot you choose for automatic fallback."
-        NSLocationUsageDescription: "Keepresso reads Wi-Fi network names for your triggers and to find the hotspot you choose for automatic fallback."
+        NSLocationWhenInUseUsageDescription: "Percolate reads Wi-Fi network names for your triggers and to find the hotspot you choose for automatic fallback."
+        NSLocationUsageDescription: "Percolate reads Wi-Fi network names for your triggers and to find the hotspot you choose for automatic fallback."
         # Listing paired Bluetooth devices (for Bluetooth triggers) is TCC-gated.
-        NSBluetoothAlwaysUsageDescription: "Keepresso checks which of your paired Bluetooth devices are connected so it can keep your Mac awake while a chosen device (like headphones) is in use."
+        NSBluetoothAlwaysUsageDescription: "Percolate checks which of your paired Bluetooth devices are connected so it can keep your Mac awake while a chosen device (like headphones) is in use."
         # Reading calendar events (for the calendar trigger) needs full access.
-        NSCalendarsFullAccessUsageDescription: "Keepresso checks whether a calendar event is in progress so it can keep your Mac awake during your scheduled sessions."
+        NSCalendarsFullAccessUsageDescription: "Percolate checks whether a calendar event is in progress so it can keep your Mac awake during your scheduled sessions."
         # Sparkle auto-update. The appcast is published as an asset on the GitHub
         # Releases page; SUPublicEDKey is the EdDSA key that verifies each update.
         # Generate the key pair once with Sparkle's `generate_keys` tool and paste
         # the printed public key below (the private key stays in the Keychain).
-        SUFeedURL: "https://github.com/gyorgysh/keepresso/releases/latest/download/appcast.xml"
-        SUPublicEDKey: "n3mCQxtsVXbnaHZEzhv5Yfzr94+Y6CzwBk4jHtrCmm4="
-        SUEnableAutomaticChecks: true
     entitlements:
-      path: Sources/Keepresso/Keepresso.entitlements
+      path: Sources/Percolate/Percolate.entitlements
       properties:
         # Location is restricted by Hardened Runtime even without App Sandbox.
         com.apple.security.personal-information.location: true
@@ -102,74 +94,74 @@ targets:
         # (WidgetBridge.appGroupID). Team-ID-prefixed groups also avoid the
         # macOS 15+ group-container prompt.
         com.apple.security.application-groups:
-          - $(TeamIdentifierPrefix)sh.gyorgy.keepresso
+          - $(TeamIdentifierPrefix)io.github.oenderg.percolate
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: sh.gyorgy.keepresso
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.oenderg.percolate
         MARKETING_VERSION: "1.31.0"
-        CURRENT_PROJECT_VERSION: "48"
+        CURRENT_PROJECT_VERSION: "467"
         SWIFT_VERSION: "5.9"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         # Bridges the Objective-C virtual-display wrapper (private CG API) to Swift.
-        SWIFT_OBJC_BRIDGING_HEADER: Sources/Keepresso/Keepresso-Bridging-Header.h
+        SWIFT_OBJC_BRIDGING_HEADER: Sources/Percolate/Percolate-Bridging-Header.h
         ENABLE_HARDENED_RUNTIME: true
         CODE_SIGN_STYLE: Automatic
         # Not sandboxed by design: App Sandbox blocks IOPMAssertion. This is why
-        # Keepresso ships via GitHub/Homebrew, not the Mac App Store.
+        # Percolate ships via GitHub/Homebrew, not the Mac App Store.
         ENABLE_APP_SANDBOX: false
 
-  keepresso-cli:
+  percolate-cli:
     type: tool
     platform: macOS
     deploymentTarget: "14.0"
     sources:
-      - path: Sources/keepresso-cli
+      - path: Sources/percolate-cli
     dependencies:
-      - package: KeepressoCore
-        product: KeepressoCore
+      - package: PercolateCore
+        product: PercolateCore
     settings:
       base:
-        PRODUCT_NAME: keepresso
+        PRODUCT_NAME: percolate
         SWIFT_VERSION: "5.9"
         ENABLE_HARDENED_RUNTIME: true
         CODE_SIGN_STYLE: Automatic
         SKIP_INSTALL: true
 
-  keepresso-mcp:
+  percolate-mcp:
     type: tool
     platform: macOS
     deploymentTarget: "14.0"
     sources:
-      - path: Sources/keepresso-mcp
+      - path: Sources/percolate-mcp
     dependencies:
-      - package: KeepressoCore
-        product: KeepressoCore
+      - package: PercolateCore
+        product: PercolateCore
     settings:
       base:
-        PRODUCT_NAME: keepresso-mcp
+        PRODUCT_NAME: percolate-mcp
         SWIFT_VERSION: "5.9"
         ENABLE_HARDENED_RUNTIME: true
         CODE_SIGN_STYLE: Automatic
         SKIP_INSTALL: true
 
-  keepresso-helper:
+  percolate-helper:
     type: tool
     platform: macOS
     deploymentTarget: "14.0"
     sources:
-      - path: Sources/keepresso-helper
+      - path: Sources/percolate-helper
     dependencies:
-      - package: KeepressoCore
-        product: KeepressoCore
+      - package: PercolateCore
+        product: PercolateCore
     # Embedded as an __info_plist section (no bundle around a bare tool):
     # codesign takes the signing identifier from CFBundleIdentifier, giving
     # the deterministic identifier the XPC peer checks require, in ad-hoc dev
     # builds and Developer ID release builds alike.
     info:
-      path: Sources/keepresso-helper/Info.plist
+      path: Sources/percolate-helper/Info.plist
       properties:
-        CFBundleName: keepresso-helper
-        CFBundleIdentifier: sh.gyorgy.keepresso.helper
+        CFBundleName: percolate-helper
+        CFBundleIdentifier: io.github.oenderg.percolate.helper
         # Keep in lockstep with the app and widget versions on every release
         # bump (the release scripts read the app's, the first in this file).
         # Literals, not $(MARKETING_VERSION): this plist is embedded as an
@@ -177,11 +169,11 @@ targets:
         # to depend on, and a stale helper version only misleads crash/launchd
         # and BTM logs.
         CFBundleShortVersionString: "1.31.0"
-        CFBundleVersion: "48"
+        CFBundleVersion: "467"
     settings:
       base:
-        PRODUCT_NAME: keepresso-helper
-        PRODUCT_BUNDLE_IDENTIFIER: sh.gyorgy.keepresso.helper
+        PRODUCT_NAME: percolate-helper
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.oenderg.percolate.helper
         CREATE_INFOPLIST_SECTION_IN_BINARY: true
         SWIFT_VERSION: "5.9"
         ENABLE_HARDENED_RUNTIME: true
@@ -191,52 +183,52 @@ targets:
   # Widget extension: desktop widgets on macOS 14+, plus the Control Center
   # toggle where it exists (macOS 26+, availability-gated in code). Sandboxed
   # as widgets must be; only the appex, the app stays unsandboxed.
-  KeepressoWidget:
+  PercolateWidget:
     type: app-extension
     platform: macOS
     deploymentTarget: "14.0"
     sources:
-      - path: Sources/KeepressoWidget
-      - path: Sources/Keepresso/BrandCupMark.swift
+      - path: Sources/PercolateWidget
+      - path: Sources/Percolate/BrandCupMark.swift
       # The widget/control intents, compiled into both targets so
       # `openAppWhenRun` can run them in the app process (launching it when
       # needed); appex-only intent types make that flag a silent no-op.
-      - path: Sources/Keepresso/WidgetIntents.swift
+      - path: Sources/Percolate/WidgetIntents.swift
     dependencies:
-      - package: KeepressoCore
-        product: KeepressoCore
+      - package: PercolateCore
+        product: PercolateCore
     info:
-      path: Sources/KeepressoWidget/Info.plist
+      path: Sources/PercolateWidget/Info.plist
       properties:
-        CFBundleName: KeepressoWidget
-        CFBundleDisplayName: Keepresso
+        CFBundleName: PercolateWidget
+        CFBundleDisplayName: Percolate
         CFBundleShortVersionString: "1.31.0"
-        CFBundleVersion: "48"
+        CFBundleVersion: "467"
         CFBundleLocalizations: [en, de, es, fr, it, hu, pt-BR, tr, ru, ja, ko, pl, uk, zh-Hans, zh-Hant]
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     entitlements:
-      path: Sources/KeepressoWidget/KeepressoWidget.entitlements
+      path: Sources/PercolateWidget/PercolateWidget.entitlements
       properties:
         # Widget extensions must be sandboxed (only the appex; the app itself
         # stays unsandboxed for IOPMAssertion).
         com.apple.security.app-sandbox: true
         com.apple.security.application-groups:
-          - $(TeamIdentifierPrefix)sh.gyorgy.keepresso
+          - $(TeamIdentifierPrefix)io.github.oenderg.percolate
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: sh.gyorgy.keepresso.widget
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.oenderg.percolate.widget
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         MARKETING_VERSION: "1.31.0"
-        CURRENT_PROJECT_VERSION: "48"
+        CURRENT_PROJECT_VERSION: "467"
         SWIFT_VERSION: "5.9"
         ENABLE_HARDENED_RUNTIME: true
         CODE_SIGN_STYLE: Automatic
 
 schemes:
-  Keepresso:
+  Percolate:
     build:
       targets:
-        Keepresso: all
+        Percolate: all
     run:
       config: Debug

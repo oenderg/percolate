@@ -1,0 +1,98 @@
+import Testing
+import Foundation
+@testable import PercolateCore
+
+private final class FakeCPUReader: CPULoadReading {
+    var readings: [Double?]
+    init(_ readings: [Double?]) { self.readings = readings }
+    func currentLoad() -> Double? { readings.isEmpty ? nil : readings.removeFirst() }
+}
+
+private func run(_ samples: [Double?], threshold: Int, from state: CPULoadTrigger.SmoothingState = .init()) -> CPULoadTrigger.SmoothingState {
+    samples.reduce(state) { CPULoadTrigger.step($0, sample: $1, thresholdPercent: threshold) }
+}
+
+@Test func sustainedHighLoadFires() {
+    let state = run(Array(repeating: 0.9, count: 12), threshold: 50)
+    #expect(state.isSatisfied)
+}
+
+@Test func aBriefSpikeDoesNotFire() {
+    let state = run([0.05, 0.05, 1.0, 0.05, 0.05], threshold: 50)
+    #expect(!state.isSatisfied)
+}
+
+@Test func hysteresisPreventsFlappingAtTheThreshold() {
+    var state = run(Array(repeating: 0.9, count: 12), threshold: 50)
+    #expect(state.isSatisfied)
+    state = run(Array(repeating: 0.47, count: 12), threshold: 50, from: state)
+    #expect(state.isSatisfied)
+    state = run(Array(repeating: 0.1, count: 30), threshold: 50, from: state)
+    #expect(!state.isSatisfied)
+}
+
+@Test func nilReadingsHoldThePreviousVerdict() {
+    var state = run(Array(repeating: 0.9, count: 12), threshold: 50)
+    #expect(state.isSatisfied)
+    state = run([nil, nil, nil], threshold: 50, from: state)
+    #expect(state.isSatisfied)
+    #expect(!run([nil, nil], threshold: 50).isSatisfied)
+}
+
+@MainActor
+@Test func triggerAdvancesOnlyOnTick() {
+    let reader = FakeCPUReader(Array(repeating: 0.9, count: 12))
+    let trigger = CPULoadTrigger(thresholdPercent: 50, reader: reader)
+    for _ in 0 ..< 12 { trigger.tick() }
+    #expect(trigger.isSatisfied())
+}
+
+@MainActor
+@Test func isSatisfiedIsAPureReadThatDoesNotStepTheAverage() {
+    let reader = FakeCPUReader(Array(repeating: 0.9, count: 5))
+    let trigger = CPULoadTrigger(thresholdPercent: 50, reader: reader)
+    for _ in 0 ..< 100 { _ = trigger.isSatisfied() }
+    #expect(!trigger.isSatisfied())
+    #expect(reader.readings.count == 5)
+}
+
+@Test func lowThresholdCanStillRelease() {
+    var state = run(Array(repeating: 0.9, count: 12), threshold: 5)
+    #expect(state.isSatisfied)
+    state = run(Array(repeating: 0.0, count: 40), threshold: 5, from: state)
+    #expect(!state.isSatisfied)
+}
+
+@Test func hostReaderComputesTheDeltaBetweenSamples() {
+    var current = Date(timeIntervalSinceReferenceDate: 0)
+    var ticks = [HostCPULoadReader.Ticks(busy: 100, total: 1000),
+                 HostCPULoadReader.Ticks(busy: 150, total: 1100)]
+    let reader = HostCPULoadReader(ttl: 0.5, now: { current }, readTicks: { ticks.removeFirst() })
+
+    #expect(reader.currentLoad() == nil)
+    current = current.addingTimeInterval(1)
+    #expect(reader.currentLoad() == 0.5)
+}
+
+@Test func hostReaderCachesWithinTheTTL() {
+    var current = Date(timeIntervalSinceReferenceDate: 0)
+    var tickReads = 0
+    let reader = HostCPULoadReader(ttl: 0.5, now: { current }, readTicks: {
+        tickReads += 1
+        return HostCPULoadReader.Ticks(busy: UInt64(tickReads * 100), total: UInt64(tickReads * 1000))
+    })
+
+    _ = reader.currentLoad()
+    _ = reader.currentLoad()
+    #expect(tickReads == 1)
+    current = current.addingTimeInterval(1)
+    #expect(reader.currentLoad() == 0.1)
+    #expect(tickReads == 2)
+}
+
+@Test func cpuRuleLabelAndCodableRoundTrip() throws {
+    let rule = TriggerRule.cpuLoad(thresholdPercent: 75)
+    #expect(rule.label == "CPU above 75%")
+    let data = try JSONEncoder().encode([rule])
+    #expect(try JSONDecoder().decode([TriggerRule].self, from: data) == [rule])
+}

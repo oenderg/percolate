@@ -1,0 +1,97 @@
+name: Benchmark
+
+# Times one identical Release build on GitHub's Mac runner and on Linux.
+# Nothing built here is uploaded or published.
+on:
+  push:
+    branches: [bench/linux-xcode]
+
+permissions:
+  contents: read
+
+env:
+  XCB: >-
+    xcodebuild build -project Percolate.xcodeproj -scheme Percolate -configuration Release
+    -destination generic/platform=macOS CODE_SIGNING_ALLOWED=NO
+
+jobs:
+  mac:
+    name: Mac ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [xcode-27, macos-26]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+        with: { xcode-version: latest-stable }
+      - run: xcodebuild -version; sysctl -n machdep.cpu.brand_string hw.ncpu
+      - name: Build
+        run: $XCB -derivedDataPath build/dd | tail -5
+      - run: bash bench/inspect.sh build/dd/Build/Products/Release/Percolate.app
+      - name: Tests
+        run: swift test --skip HelperConnectionTests 2>&1 | tail -5
+
+  linux-xcode:
+    name: Linux real Xcode (iDroid)
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Setup
+        id: xcode
+        uses: owngoal-dev/xcodebuild-linux-action-arm64@06cedbf79494d5093870bc0a1c5e0f9b0b9dceef
+      - name: Build
+        env:
+          RUNNER_SH: ${{ steps.xcode.outputs.runner }}
+          GUEST: ${{ steps.xcode.outputs.root }}
+          IK: ${{ steps.xcode.outputs.ikernel }}
+        run: |
+          "$RUNNER_SH" --root "$GUEST" --ikernel "$IK" --timeout 1500 -- \
+            /bin/bash -c "cd /work/workspace && $XCB -derivedDataPath /work/workspace/build/dd" > build.log 2>&1 || { tail -80 build.log; exit 1; }
+          tail -5 build.log
+      - run: bash bench/inspect.sh build/dd/Build/Products/Release/Percolate.app
+      - name: Tests
+        if: ${{ !cancelled() }}
+        env:
+          RUNNER_SH: ${{ steps.xcode.outputs.runner }}
+          GUEST: ${{ steps.xcode.outputs.root }}
+          IK: ${{ steps.xcode.outputs.ikernel }}
+        run: |
+          "$RUNNER_SH" --root "$GUEST" --ikernel "$IK" --timeout 900 -- \
+            /bin/bash -c "cd /work/workspace && swift test --skip HelperConnectionTests" > test.log 2>&1 || { tail -60 test.log; exit 1; }
+          tail -5 test.log
+      - if: always() && steps.xcode.outputs.cleanup != ''
+        env:
+          CLEANUP: ${{ steps.xcode.outputs.cleanup }}
+        run: bash "$CLEANUP"
+
+  linux-cross:
+    name: Linux cross-compile (apple-cross)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Setup
+        uses: ShintoKosei/apple-cross-action/actions/setup@896591db19037a7ce7ddce045b992520d97e8e6a
+        with:
+          accept-apple-sdk-license: "true"
+          install-swift: "true"
+          deployment-target: "14.0"
+      - name: Build
+        id: build
+        uses: ShintoKosei/apple-cross-action/actions/build-xcodeproj@896591db19037a7ce7ddce045b992520d97e8e6a
+        with:
+          project-path: Percolate.xcodeproj
+          target: Percolate
+          platform: macos
+          arch: universal
+          deployment-target: "14.0"
+      - env:
+          APP: ${{ steps.build.outputs.app-path }}
+        run: bash bench/inspect.sh "$APP"

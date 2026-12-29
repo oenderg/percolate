@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Percolate</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>de</string>
+		<string>es</string>
+		<string>fr</string>
+		<string>it</string>
+		<string>hu</string>
+		<string>pt-BR</string>
+		<string>tr</string>
+		<string>ru</string>
+		<string>ja</string>
+		<string>ko</string>
+		<string>pl</string>
+		<string>uk</string>
+		<string>zh-Hans</string>
+		<string>zh-Hant</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>Percolate</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.31.0</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>io.github.oenderg.percolate</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>percolate</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>467</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Percolate checks which of your paired Bluetooth devices are connected so it can keep your Mac awake while a chosen device (like headphones) is in use.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Percolate checks whether a calendar event is in progress so it can keep your Mac awake during your scheduled sessions.</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 Keepresso contributors. GNU GPL v3.0.</string>
+	<key>NSLocationUsageDescription</key>
+	<string>Percolate reads Wi-Fi network names for your triggers and to find the hotspot you choose for automatic fallback.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Percolate reads Wi-Fi network names for your triggers and to find the hotspot you choose for automatic fallback.</string>
+</dict>
+</plist>

@@ -1,0 +1,30 @@
+import Foundation
+import ServiceManagement
+
+@MainActor
+enum LoginItem {
+    /// Whether Percolate is currently registered to launch at login.
+    /// Hands-off outside /Applications: even a status read makes Background
+    /// Task Management repoint the app's record at this copy (see
+    /// `HelperManager.managesDaemon`), which gets the helper daemon disabled.
+    static var isEnabled: Bool {
+        guard AppRelocator.runsFromApplications else { return false }
+        return SMAppService.mainApp.status == .enabled
+    }
+
+    static func setEnabled(_ enabled: Bool) {
+        guard AppRelocator.runsFromApplications else {
+            NSLog("Percolate: not in /Applications; leaving the login item alone")
+            return
+        }
+        do {
+            if enabled {
+                try SMAppService.mainApp.register()
+            } else {
+                try SMAppService.mainApp.unregister()
+            }
+        } catch {
+            NSLog("Percolate: failed to \(enabled ? "enable" : "disable") launch at login: \(error)")
+        }
+    }
+}

@@ -2,42 +2,42 @@
 import PackageDescription
 
 let package = Package(
-    name: "KeepressoCore",
+    name: "PercolateCore",
     defaultLocalization: "en",
     platforms: [
         .macOS(.v14)
     ],
     products: [
-        .library(name: "KeepressoCore", targets: ["KeepressoCore"]),
-        .executable(name: "keepresso", targets: ["keepresso-cli"]),
-        .executable(name: "keepresso-helper", targets: ["keepresso-helper"]),
-        .executable(name: "keepresso-mcp", targets: ["keepresso-mcp"])
+        .library(name: "PercolateCore", targets: ["PercolateCore"]),
+        .executable(name: "percolate", targets: ["percolate-cli"]),
+        .executable(name: "percolate-helper", targets: ["percolate-helper"]),
+        .executable(name: "percolate-mcp", targets: ["percolate-mcp"])
     ],
     targets: [
         .target(
-            name: "KeepressoCore",
-            path: "Sources/KeepressoCore"
+            name: "PercolateCore",
+            path: "Sources/PercolateCore"
         ),
         .executableTarget(
-            name: "keepresso-cli",
-            dependencies: ["KeepressoCore"],
-            path: "Sources/keepresso-cli"
+            name: "percolate-cli",
+            dependencies: ["PercolateCore"],
+            path: "Sources/percolate-cli"
         ),
         .executableTarget(
-            name: "keepresso-helper",
-            dependencies: ["KeepressoCore"],
-            path: "Sources/keepresso-helper",
+            name: "percolate-helper",
+            dependencies: ["PercolateCore"],
+            path: "Sources/percolate-helper",
             exclude: ["Info.plist"]
         ),
         .executableTarget(
-            name: "keepresso-mcp",
-            dependencies: ["KeepressoCore"],
-            path: "Sources/keepresso-mcp"
+            name: "percolate-mcp",
+            dependencies: ["PercolateCore"],
+            path: "Sources/percolate-mcp"
         ),
         .testTarget(
-            name: "KeepressoCoreTests",
-            dependencies: ["KeepressoCore"],
-            path: "Tests/KeepressoCoreTests"
+            name: "PercolateCoreTests",
+            dependencies: ["PercolateCore"],
+            path: "Tests/PercolateCoreTests"
         )
     ]
 )

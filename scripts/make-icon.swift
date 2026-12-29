@@ -1,7 +1,7 @@
 #!/usr/bin/env swift
 // Splits the website's brand mark (espresso cup, crema stripe, handle, saucer,
 // three steam wisps) into stackable layers for Apple's Icon Composer (Xcode 26),
-// which assembles them into `Sources/Keepresso/AppIcon.icon` with the glass
+// which assembles them into `Sources/Percolate/AppIcon.icon` with the glass
 // material and the light / dark / tinted / clear appearances. Re-run after
 // tweaking the mark, then re-import the layers in Icon Composer:
 import AppKit
@@ -145,7 +145,7 @@ func renderLayer(_ layer: IconLayer, pixels: CGFloat, dark: Bool) -> Data {
 
 // The Liquid Glass source layers: the mark split into stackable 1024px layers,
 // light and dark. Icon Composer imports these and builds
-// Sources/Keepresso/AppIcon.icon (the shipped app icon); its Assets/ folder ends
+// Sources/Percolate/AppIcon.icon (the shipped app icon); its Assets/ folder ends
 // up holding its own copy, so re-import after regenerating here.
 let layersDir = root.appendingPathComponent("docs/assets/icon-layers")
 try? FileManager.default.createDirectory(at: layersDir, withIntermediateDirectories: true)

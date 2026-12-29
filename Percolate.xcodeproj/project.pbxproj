@@ -1,0 +1,1314 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0372188213B74B623B43748A /* percolate-cli in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = 1DBC7CC4C4F35D2E4A45DD07 /* percolate-cli */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		071042C8C2541275C0179E9F /* WidgetStateSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60F136B9907842FF8E692D1F /* WidgetStateSync.swift */; };
+		081788C8B3EA5E2F1A180BBF /* PercolateCore in Frameworks */ = {isa = PBXBuildFile; productRef = 77377B9ED11FD381D6438E5E /* PercolateCore */; };
+		093E09EF2F242FB70A623EDD /* HelperAttentionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1847D48EC90B526F6B4A2C /* HelperAttentionView.swift */; };
+		0E623C28253C57E2C93B3AD4 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = D09690F8F7B1A7981FE939D1 /* main.swift */; };
+		1DB6E842DAA00AFCBFCD5F23 /* Updater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EE533C02F78D49990D51053 /* Updater.swift */; };
+		2163A139B5C8E0DAC840664B /* VirtualDisplayBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB3BF2212B10A9DA5304343F /* VirtualDisplayBackend.swift */; };
+		221853C34B6A06A2A325683E /* BrandCupViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5CB935F300113921796F22A /* BrandCupViews.swift */; };
+		23F5458BF618CB90901BDE29 /* HelperFeatureNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 262BC4687622D7638C28D007 /* HelperFeatureNotice.swift */; };
+		248023E71FADFF5F48906545 /* AutomationSyncController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9386F918F1D4801F059A97F2 /* AutomationSyncController.swift */; };
+		27556CDB625106B7A4B461CB /* PreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBBB522690E7A55ACB4ED1C4 /* PreferencesView.swift */; };
+		27CDCFBE38526EDFDA96306E /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 85A518AECCE764F7249FF2F0 /* Localizable.strings */; };
+		2836FB2EB4D980560E9A3888 /* ThermalBackends.swift in Sources */ = {isa = PBXBuildFile; fileRef = 655F63DAC5EF4419D3F0B678 /* ThermalBackends.swift */; };
+		2A2E3E6EDEE31D8CBB7D940A /* CheckRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8213803D4E4F4BF8ADB9636D /* CheckRow.swift */; };
+		2CD7CF6EAF14F012088EC428 /* KPBrightness.m in Sources */ = {isa = PBXBuildFile; fileRef = EFE50719862EB5F870FFAB84 /* KPBrightness.m */; };
+		2E0B38F723CFB7D9C7F948A4 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 293B2D78C81506D1177A121E /* Theme.swift */; };
+		3048385559AED684FE4C2DCB /* MenuBarLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1460BBD18878A7D9B607E19E /* MenuBarLabel.swift */; };
+		366165B3D83447BE6A0B4A09 /* PercolateCore in Frameworks */ = {isa = PBXBuildFile; productRef = C119CFDB9D89160EF87545F0 /* PercolateCore */; };
+		384A725A3E88C8556DD82E67 /* AgentHookConnectionRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81D8C2270C9422E88EAFD8E8 /* AgentHookConnectionRow.swift */; };
+		3B343FC63800EAE9BFD12E13 /* KPKeyboardBrightness.m in Sources */ = {isa = PBXBuildFile; fileRef = 2E1DB52947B21CB36C9C9993 /* KPKeyboardBrightness.m */; };
+		3BB31D74F7657BB5FF3BC08A /* PercolateCore in Frameworks */ = {isa = PBXBuildFile; productRef = 15456A4CAADB622C87E0D0A7 /* PercolateCore */; };
+		3C27EF964FC315451D8CF08E /* MenuBarContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 902AE8C3AAEC7CC24A3F201D /* MenuBarContent.swift */; };
+		40315E1C99E4DF7C1C9F2CE8 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68BED7BFE3795521A05F26D1 /* AppLanguage.swift */; };
+		446AEB12391582DE837FC388 /* AppIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65F4D8FCFCAD045605821462 /* AppIntents.swift */; };
+		448B84953CAF0340E8F3F9C0 /* CalendarAuthorizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CF3847BB0A541207EB06196 /* CalendarAuthorizer.swift */; };
+		44D79870FCC74717B2801E95 /* percolate-helper in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = 0DC783A541B293BA45E0767C /* percolate-helper */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		47ED37E6102499841BAE7F34 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84A9D07D46B7842A6245634A /* AboutView.swift */; };
+		490E5E32AC2C697EB5A7B114 /* BrewingCupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC5DF364FF978813FF3E0FFF /* BrewingCupView.swift */; };
+		4A0593A59D7E1FE877132B67 /* HotspotPreferencesSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D88B87851D89F3B536855EF /* HotspotPreferencesSection.swift */; };
+		5393C1B1145E05FCD05E8ACD /* ThermalSensorPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8AD39234A4A001089D27CCE /* ThermalSensorPicker.swift */; };
+		5460610A563E21F885EFC48D /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56F2527CC955EAB7EEEFF9DD /* main.swift */; };
+		55A10D849CBE71F6D3834DE4 /* FocusSetupGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF92A0151EBFE5B96C132FDE /* FocusSetupGuide.swift */; };
+		58B737E8CD43E2D569C7ABA9 /* AgentBrands.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F5BACFFDD7A12472906473EE /* AgentBrands.xcassets */; };
+		5EE1F410E86E6A17834E4433 /* HelperLockedRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0016878F89E2E9563B081B60 /* HelperLockedRow.swift */; };
+		615ACDED8759B18E099420B6 /* SparkFrames.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98466521A6F1509472FC1977 /* SparkFrames.swift */; };
+		65C03E09E3BB856909578FE6 /* PercolateCore in Frameworks */ = {isa = PBXBuildFile; productRef = EB5A88D07E50E3D101BE49E1 /* PercolateCore */; };
+		69A167359F8D8EEF80FC8DA8 /* FocusConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1292467B0AD0228BA68E082 /* FocusConnection.swift */; };
+		69CE2C227F188B46BAD0D4D8 /* LocationAuthorizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEC7CCE382266B8A0F0CD6CC /* LocationAuthorizer.swift */; };
+		6C8EFA54A5092FF0D1707F08 /* AgentSkill in Resources */ = {isa = PBXBuildFile; fileRef = 789BE895C34F6C3E4DE0137B /* AgentSkill */; };
+		6CA35399B73C43CA57186953 /* FanTestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39399BDB0BC0C581E952614F /* FanTestView.swift */; };
+		6CD772AA52A1077463E4D4CA /* BatteryThresholdSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6B64DE0A498B39353CEE895 /* BatteryThresholdSlider.swift */; };
+		743D94E3AB6889CCE77018CE /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2661B0618496B543381544C2 /* AppModel.swift */; };
+		762197205D7D9EEA293E6D05 /* ReminderNotifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 119567D8DF62F5ECFF9A4406 /* ReminderNotifier.swift */; };
+		772781D5267DE47CADFD0F98 /* QuitSleepModal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF0D99996206DE191C1D192 /* QuitSleepModal.swift */; };
+		7B509589ADA5CEA4B0484FE0 /* BrandCupMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F3B3B9B7E5AAC683D984166 /* BrandCupMark.swift */; };
+		7BF7B946BD52AF42A57E2E49 /* KPHIDSensors.m in Sources */ = {isa = PBXBuildFile; fileRef = A0467404A0FDE14EC36854B5 /* KPHIDSensors.m */; };
+		8755297A0D55A82B40CE0469 /* StaleBundleCleaner.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC0D4856AAB25156E9B02A0 /* StaleBundleCleaner.swift */; };
+		8A1C05AEE0E146214D965C6A /* PercolateApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BAC58645FBE3E96CC10E6FA /* PercolateApp.swift */; };
+		8CBD685D99B29D9A90BBA085 /* PercolateWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C54A49B9895D8DFF84ECBBB /* PercolateWidget.swift */; };
+		8D2E5A14D669D577F2BF99FC /* BrightnessBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3D5E6C7F5C7684A30C96BA6 /* BrightnessBackend.swift */; };
+		8F089C8C690A481880817749 /* SessionTicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CE2B0AE2BDCFAA3D661DA73 /* SessionTicker.swift */; };
+		9244D52695A19673DB8375AC /* AdminAuthNote.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7745F07262D420ED4E285FC /* AdminAuthNote.swift */; };
+		936721D9309A6E79507C9BEF /* BrandCupMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F3B3B9B7E5AAC683D984166 /* BrandCupMark.swift */; };
+		97768260F00FC463CEC4024F /* WifiAssistantView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 996D4E9F580F7001AEAFFCEE /* WifiAssistantView.swift */; };
+		98D37BAF7C96F2A85CC019BF /* Percolate Focus.shortcut in Resources */ = {isa = PBXBuildFile; fileRef = 5143A79B98AA8676D3B26E82 /* Percolate Focus.shortcut */; };
+		9CC57192789F034533D1BE26 /* HelperSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB124F55281832C1D8AF922B /* HelperSetupView.swift */; };
+		9DDA6674806882DDC1BA3637 /* PercolateCore in Frameworks */ = {isa = PBXBuildFile; productRef = 72FD5419DA94AC7E88DDEFED /* PercolateCore */; };
+		9E6453724427114638D100D6 /* MenuCustomizationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9215CC880F4057A0909DAE5 /* MenuCustomizationView.swift */; };
+		9F0D977DFE9AC52F5AEA9873 /* FocusRuleEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2C5527A808AB1716C147CE6 /* FocusRuleEditor.swift */; };
+		A57E3B3174FB482E0A27F3FD /* MenuPanelSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = D763C5B819B8C42D976669F5 /* MenuPanelSnapshot.swift */; };
+		A80D2D3535342D873CE02052 /* WidgetIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2362FD293F2E302E541925C /* WidgetIntents.swift */; };
+		A903053679966E4353289DD1 /* GlobalHotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96757107A455BB537CBB926B /* GlobalHotKey.swift */; };
+		A90C0DD1EEDB29FF3817165B /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 98850B560CAD5CA4C033E174 /* AppIcon.icon */; };
+		AA8D9CC5EB386CE928F3094D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B96F3016A5DA40BBF3C51BED /* Assets.xcassets */; };
+		AE1B76AD6BA940E29B2F8463 /* percolate-mcp in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = 4E1F71F8FD7D9E8DA4D926A6 /* percolate-mcp */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		B332FDEA8D18E168918139AE /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF9B58EBAA8E9497FFCCDF25 /* WelcomeView.swift */; };
+		B4179B84BD718981FCDD40F8 /* LoginItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7596F10933F1DE33E4C6E297 /* LoginItem.swift */; };
+		B48FDB34A54A32986CBB2A46 /* WindowVisibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9368F1BCA3A285B16A26FA81 /* WindowVisibility.swift */; };
+		B4EF76B35435EE8D2B99524D /* KPVirtualDisplay.m in Sources */ = {isa = PBXBuildFile; fileRef = 0A0C8AF15D4A6B4743382C10 /* KPVirtualDisplay.m */; };
+		B5650A7F22C455158D393B20 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 2017BDA9D1819335A652F110 /* Localizable.strings */; };
+		B625B2B152954E6D4EAD6D52 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 888E3B14F8D946F1FF724035 /* SetupView.swift */; };
+		BB062C855E207146AB408371 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24706DEC7A29BBDB9FDB70C1 /* Localization.swift */; };
+		BC538DF443723FB407103B26 /* PermissionChecksBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6304791676E91810986691D /* PermissionChecksBuilder.swift */; };
+		C18A55A618DFF0B18591E2E3 /* AWDLStatusStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00165F600C7365692C01162C /* AWDLStatusStyle.swift */; };
+		C2FC475A68D26CBD2F0AB01A /* RulesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87ED5DF40CFA64A4BF2DC07D /* RulesView.swift */; };
+		C66626E3DD5673CE68BC34EA /* AppRelocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD6E32C12D7058827DD98E59 /* AppRelocator.swift */; };
+		CC4FB63ED1DA705103F4D8DA /* WidgetIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2362FD293F2E302E541925C /* WidgetIntents.swift */; };
+		CC94E88E34E11B50BA514E32 /* StreamingSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3BBA7B7E9BA9CC1F9CE22CB /* StreamingSetupView.swift */; };
+		CD4ACE85CEE8D9CF4723D6F6 /* PercolateWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BDD1FFAE672C8F43A1AEF0C1 /* PercolateWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		DDC71137CAD9026B661CA414 /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = A681E37B9E2FF9E9DFC7F1B4 /* AppInfo.swift */; };
+		E0E9B5B6B424B83C61133EA5 /* BluetoothAuthorizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A603F35F96BD0811E98CDCF5 /* BluetoothAuthorizer.swift */; };
+		E0EE1F324FBE7A19747FEAAA /* WidgetCommandObserver.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5D6D358676A13A53EC7DAA7 /* WidgetCommandObserver.swift */; };
+		E8D45524AC92C8B6091611AA /* HelperManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39B6BB6459672FC939310428 /* HelperManager.swift */; };
+		E93E299B40DE43F68DE86A80 /* KeyboardCleanerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3FA853B9767282D671FE819 /* KeyboardCleanerView.swift */; };
+		ED195D3F4F6FB0108156316A /* SettingsRows.swift in Sources */ = {isa = PBXBuildFile; fileRef = D32C526169627FB087F26B70 /* SettingsRows.swift */; };
+		F02E1DB07B13B37339E95E46 /* StatusItemBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79AA367D9CBB6D22AE6267D2 /* StatusItemBridge.swift */; };
+		F4D14E4475B9FCB983D937E8 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33F88FE2EA23EF6B9698E550 /* main.swift */; };
+		F630D7281D76215EFFF24740 /* ProcessWakeTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC6AA99F930496C1E56D2868 /* ProcessWakeTime.swift */; };
+		F674BD0F402076F249A9E6C0 /* ShortcutRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CF93A9C4AD30E863EAB36D9 /* ShortcutRecorder.swift */; };
+		FF7320C5C3ED9F20A0C24485 /* io.github.oenderg.percolate.helper.plist in CopyFiles */ = {isa = PBXBuildFile; fileRef = 6D6B00762FD38ADFC3BBDBF4 /* io.github.oenderg.percolate.helper.plist */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		43832840B8ED7B91622654DB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0B16D5FB62F14B0617813984 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0D2D11380D19FF3655F483DD;
+			remoteInfo = PercolateWidget;
+		};
+		631C178752CB990171FDEA7A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0B16D5FB62F14B0617813984 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 677B71A8002A93E723BCFE0D;
+			remoteInfo = "percolate-mcp";
+		};
+		F09BD8F7C8D3DB9C099C10B2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0B16D5FB62F14B0617813984 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D571FC77A42C0861567EF0EE;
+			remoteInfo = "percolate-cli";
+		};
+		F7363048C2547500E928CF16 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0B16D5FB62F14B0617813984 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F1246BD210989B140A5C9B7D;
+			remoteInfo = "percolate-helper";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		2A8FB884724D5B099B0E4D65 /* Embed Dependencies */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/MacOS;
+			dstSubfolderSpec = 1;
+			files = (
+				44D79870FCC74717B2801E95 /* percolate-helper in Embed Dependencies */,
+			);
+			name = "Embed Dependencies";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7058F6F58856D42D228DA551 /* Embed Dependencies */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Helpers;
+			dstSubfolderSpec = 1;
+			files = (
+				0372188213B74B623B43748A /* percolate-cli in Embed Dependencies */,
+				AE1B76AD6BA940E29B2F8463 /* percolate-mcp in Embed Dependencies */,
+			);
+			name = "Embed Dependencies";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A8FC765F1803D842AC3FA1F3 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				CD4ACE85CEE8D9CF4723D6F6 /* PercolateWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1323A0F406317E43D278CD3 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Library/LaunchDaemons;
+			dstSubfolderSpec = 1;
+			files = (
+				FF7320C5C3ED9F20A0C24485 /* io.github.oenderg.percolate.helper.plist in CopyFiles */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		00165F600C7365692C01162C /* AWDLStatusStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AWDLStatusStyle.swift; sourceTree = "<group>"; };
+		0016878F89E2E9563B081B60 /* HelperLockedRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperLockedRow.swift; sourceTree = "<group>"; };
+		018F255F10DC3CDD7FE747E6 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		06CA83A25B67884EE1ACC660 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		0A0C8AF15D4A6B4743382C10 /* KPVirtualDisplay.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KPVirtualDisplay.m; sourceTree = "<group>"; };
+		0C54A49B9895D8DFF84ECBBB /* PercolateWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PercolateWidget.swift; sourceTree = "<group>"; };
+		0DC783A541B293BA45E0767C /* percolate-helper */ = {isa = PBXFileReference; includeInIndex = 0; path = "percolate-helper"; sourceTree = BUILT_PRODUCTS_DIR; };
+		119567D8DF62F5ECFF9A4406 /* ReminderNotifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderNotifier.swift; sourceTree = "<group>"; };
+		136BC32C4E07DE56CB9F8D76 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		1460BBD18878A7D9B607E19E /* MenuBarLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarLabel.swift; sourceTree = "<group>"; };
+		17A294058362B5F63F59A270 /* Percolate.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Percolate.entitlements; sourceTree = "<group>"; };
+		17B2476A358CB4938971A164 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
+		1AA06CFCBF36876D919C104F /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
+		1CC7C5CA90DFB362F9251678 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		1DAA552956C9B9BF3C48A076 /* KPKeyboardBrightness.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = KPKeyboardBrightness.h; sourceTree = "<group>"; };
+		1DBC7CC4C4F35D2E4A45DD07 /* percolate-cli */ = {isa = PBXFileReference; includeInIndex = 0; path = "percolate-cli"; sourceTree = BUILT_PRODUCTS_DIR; };
+		1DF0D99996206DE191C1D192 /* QuitSleepModal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuitSleepModal.swift; sourceTree = "<group>"; };
+		1E561E98F1764058DF396FDC /* KPHIDSensors.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = KPHIDSensors.h; sourceTree = "<group>"; };
+		24706DEC7A29BBDB9FDB70C1 /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
+		24C1B5E3C06EB3F9218050AC /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
+		257EE973A51716FFB7F385EF /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
+		262BC4687622D7638C28D007 /* HelperFeatureNotice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperFeatureNotice.swift; sourceTree = "<group>"; };
+		2661B0618496B543381544C2 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		293B2D78C81506D1177A121E /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		2995F8642483702313589941 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		2CF3847BB0A541207EB06196 /* CalendarAuthorizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarAuthorizer.swift; sourceTree = "<group>"; };
+		2E1DB52947B21CB36C9C9993 /* KPKeyboardBrightness.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KPKeyboardBrightness.m; sourceTree = "<group>"; };
+		3252BC8FE20B79709F3C8287 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		33F88FE2EA23EF6B9698E550 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		35547884DB80F88BC6B336A7 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
+		39399BDB0BC0C581E952614F /* FanTestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FanTestView.swift; sourceTree = "<group>"; };
+		39B6BB6459672FC939310428 /* HelperManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperManager.swift; sourceTree = "<group>"; };
+		3F4BCEF03444F4CBA5C22112 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		4CF93A9C4AD30E863EAB36D9 /* ShortcutRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutRecorder.swift; sourceTree = "<group>"; };
+		4D88B87851D89F3B536855EF /* HotspotPreferencesSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotspotPreferencesSection.swift; sourceTree = "<group>"; };
+		4DF0D59A985A292389BD215D /* uk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = uk; path = uk.lproj/Localizable.strings; sourceTree = "<group>"; };
+		4E1F71F8FD7D9E8DA4D926A6 /* percolate-mcp */ = {isa = PBXFileReference; includeInIndex = 0; path = "percolate-mcp"; sourceTree = BUILT_PRODUCTS_DIR; };
+		4FD5AC5CB130352B708F2E9A /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
+		5143A79B98AA8676D3B26E82 /* Percolate Focus.shortcut */ = {isa = PBXFileReference; path = "Percolate Focus.shortcut"; sourceTree = "<group>"; };
+		5210536CDC8DACAD31F1E820 /* KPVirtualDisplay.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = KPVirtualDisplay.h; sourceTree = "<group>"; };
+		567F6891BD42D78596AB6072 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		56F2527CC955EAB7EEEFF9DD /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		60F136B9907842FF8E692D1F /* WidgetStateSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetStateSync.swift; sourceTree = "<group>"; };
+		655F63DAC5EF4419D3F0B678 /* ThermalBackends.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThermalBackends.swift; sourceTree = "<group>"; };
+		65F4D8FCFCAD045605821462 /* AppIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIntents.swift; sourceTree = "<group>"; };
+		68BED7BFE3795521A05F26D1 /* AppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguage.swift; sourceTree = "<group>"; };
+		6D6B00762FD38ADFC3BBDBF4 /* io.github.oenderg.percolate.helper.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = io.github.oenderg.percolate.helper.plist; sourceTree = "<group>"; };
+		7596F10933F1DE33E4C6E297 /* LoginItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItem.swift; sourceTree = "<group>"; };
+		775F194DD13B00388340F253 /* Percolate-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Percolate-Bridging-Header.h"; sourceTree = "<group>"; };
+		789BE895C34F6C3E4DE0137B /* AgentSkill */ = {isa = PBXFileReference; lastKnownFileType = folder; name = AgentSkill; path = Sources/Percolate/AgentSkill; sourceTree = SOURCE_ROOT; };
+		79AA367D9CBB6D22AE6267D2 /* StatusItemBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemBridge.swift; sourceTree = "<group>"; };
+		7BAC58645FBE3E96CC10E6FA /* PercolateApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PercolateApp.swift; sourceTree = "<group>"; };
+		7C1847D48EC90B526F6B4A2C /* HelperAttentionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperAttentionView.swift; sourceTree = "<group>"; };
+		7E23ABB9CCC6A1F3DD98F12A /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
+		8097DE76F6D1F48C5C0B64FA /* pl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pl; path = pl.lproj/Localizable.strings; sourceTree = "<group>"; };
+		81D8C2270C9422E88EAFD8E8 /* AgentHookConnectionRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentHookConnectionRow.swift; sourceTree = "<group>"; };
+		8213803D4E4F4BF8ADB9636D /* CheckRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckRow.swift; sourceTree = "<group>"; };
+		84A9D07D46B7842A6245634A /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		87ED5DF40CFA64A4BF2DC07D /* RulesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulesView.swift; sourceTree = "<group>"; };
+		888E3B14F8D946F1FF724035 /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
+		89281267ECF1D2B27A476D3D /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		8EE533C02F78D49990D51053 /* Updater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Updater.swift; sourceTree = "<group>"; };
+		8F3B3B9B7E5AAC683D984166 /* BrandCupMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandCupMark.swift; sourceTree = "<group>"; };
+		902AE8C3AAEC7CC24A3F201D /* MenuBarContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarContent.swift; sourceTree = "<group>"; };
+		9368F1BCA3A285B16A26FA81 /* WindowVisibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowVisibility.swift; sourceTree = "<group>"; };
+		9386F918F1D4801F059A97F2 /* AutomationSyncController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutomationSyncController.swift; sourceTree = "<group>"; };
+		96757107A455BB537CBB926B /* GlobalHotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotKey.swift; sourceTree = "<group>"; };
+		98466521A6F1509472FC1977 /* SparkFrames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkFrames.swift; sourceTree = "<group>"; };
+		987C1CDB74069B5222FD12B0 /* pl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pl; path = pl.lproj/Localizable.strings; sourceTree = "<group>"; };
+		98850B560CAD5CA4C033E174 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		996D4E9F580F7001AEAFFCEE /* WifiAssistantView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WifiAssistantView.swift; sourceTree = "<group>"; };
+		99BCD6A36D8F69907A20D718 /* PercolateWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PercolateWidget.entitlements; sourceTree = "<group>"; };
+		99C6DEE8930F9FCA1DFBC2D1 /* perc */ = {isa = PBXFileReference; lastKnownFileType = folder; name = perc; path = .; sourceTree = SOURCE_ROOT; };
+		9B85DCC6C07D3A6515FF7087 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		9CE2B0AE2BDCFAA3D661DA73 /* SessionTicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTicker.swift; sourceTree = "<group>"; };
+		A03B8041F6CFEFF824FDDAF1 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A0467404A0FDE14EC36854B5 /* KPHIDSensors.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KPHIDSensors.m; sourceTree = "<group>"; };
+		A433982E5F87537D8F9023AA /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		A603F35F96BD0811E98CDCF5 /* BluetoothAuthorizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothAuthorizer.swift; sourceTree = "<group>"; };
+		A681E37B9E2FF9E9DFC7F1B4 /* AppInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfo.swift; sourceTree = "<group>"; };
+		ABC0D4856AAB25156E9B02A0 /* StaleBundleCleaner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StaleBundleCleaner.swift; sourceTree = "<group>"; };
+		B1292467B0AD0228BA68E082 /* FocusConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusConnection.swift; sourceTree = "<group>"; };
+		B3BBA7B7E9BA9CC1F9CE22CB /* StreamingSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamingSetupView.swift; sourceTree = "<group>"; };
+		B6B64DE0A498B39353CEE895 /* BatteryThresholdSlider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryThresholdSlider.swift; sourceTree = "<group>"; };
+		B884D5EF73728575AE4FD9E8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		B96F3016A5DA40BBF3C51BED /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BBBF8E11BE819189843E06F0 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
+		BDD1FFAE672C8F43A1AEF0C1 /* PercolateWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PercolateWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		BEC7CCE382266B8A0F0CD6CC /* LocationAuthorizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationAuthorizer.swift; sourceTree = "<group>"; };
+		BF92A0151EBFE5B96C132FDE /* FocusSetupGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusSetupGuide.swift; sourceTree = "<group>"; };
+		C3FA853B9767282D671FE819 /* KeyboardCleanerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardCleanerView.swift; sourceTree = "<group>"; };
+		C42E62179DCDC537D1E3A942 /* KPBrightness.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = KPBrightness.h; sourceTree = "<group>"; };
+		C44CB97D0CF1EB043BB825BF /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/Localizable.strings; sourceTree = "<group>"; };
+		C60301E417B4322772B2CD53 /* Percolate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Percolate.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C6304791676E91810986691D /* PermissionChecksBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionChecksBuilder.swift; sourceTree = "<group>"; };
+		C7745F07262D420ED4E285FC /* AdminAuthNote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminAuthNote.swift; sourceTree = "<group>"; };
+		CD6E32C12D7058827DD98E59 /* AppRelocator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRelocator.swift; sourceTree = "<group>"; };
+		D09690F8F7B1A7981FE939D1 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		D32C526169627FB087F26B70 /* SettingsRows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsRows.swift; sourceTree = "<group>"; };
+		D3D5E6C7F5C7684A30C96BA6 /* BrightnessBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrightnessBackend.swift; sourceTree = "<group>"; };
+		D482244F24CAC556001F02DA /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D5CB935F300113921796F22A /* BrandCupViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandCupViews.swift; sourceTree = "<group>"; };
+		D5D6D358676A13A53EC7DAA7 /* WidgetCommandObserver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetCommandObserver.swift; sourceTree = "<group>"; };
+		D6CC8FA1BBD59FEB6791315F /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D763C5B819B8C42D976669F5 /* MenuPanelSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuPanelSnapshot.swift; sourceTree = "<group>"; };
+		D9215CC880F4057A0909DAE5 /* MenuCustomizationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuCustomizationView.swift; sourceTree = "<group>"; };
+		DBAA81238A8BC668271445EF /* hu */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hu; path = hu.lproj/Localizable.strings; sourceTree = "<group>"; };
+		DBBB522690E7A55ACB4ED1C4 /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
+		DC5DF364FF978813FF3E0FFF /* BrewingCupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewingCupView.swift; sourceTree = "<group>"; };
+		DC926A7F4E816AB85FEC334A /* hu */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hu; path = hu.lproj/Localizable.strings; sourceTree = "<group>"; };
+		DF96F93210CDA4B9D79B0CC3 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		E0806D435185C4DF51B01A9A /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
+		E235E3A340E10FA63337807B /* uk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = uk; path = uk.lproj/Localizable.strings; sourceTree = "<group>"; };
+		E2C5527A808AB1716C147CE6 /* FocusRuleEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusRuleEditor.swift; sourceTree = "<group>"; };
+		EB124F55281832C1D8AF922B /* HelperSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperSetupView.swift; sourceTree = "<group>"; };
+		EFE50719862EB5F870FFAB84 /* KPBrightness.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KPBrightness.m; sourceTree = "<group>"; };
+		F2362FD293F2E302E541925C /* WidgetIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetIntents.swift; sourceTree = "<group>"; };
+		F5BACFFDD7A12472906473EE /* AgentBrands.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = AgentBrands.xcassets; sourceTree = "<group>"; };
+		F8AD39234A4A001089D27CCE /* ThermalSensorPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThermalSensorPicker.swift; sourceTree = "<group>"; };
+		FB20F2596824E16EA85393FC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		FB3BF2212B10A9DA5304343F /* VirtualDisplayBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VirtualDisplayBackend.swift; sourceTree = "<group>"; };
+		FC6AA99F930496C1E56D2868 /* ProcessWakeTime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessWakeTime.swift; sourceTree = "<group>"; };
+		FF9B58EBAA8E9497FFCCDF25 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0D7031896EC8017B624D0CDE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9DDA6674806882DDC1BA3637 /* PercolateCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		65D40CFE6E43E590871EC75B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				65C03E09E3BB856909578FE6 /* PercolateCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8159FE14774063A74D2B37F3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				081788C8B3EA5E2F1A180BBF /* PercolateCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8C356528BB373753B9C90359 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				366165B3D83447BE6A0B4A09 /* PercolateCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CDBF78F0FB95D2C1DD4CD4AA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3BB31D74F7657BB5FF3BC08A /* PercolateCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		06BB47BBFDAA790824945179 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				99C6DEE8930F9FCA1DFBC2D1 /* perc */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		56F6782A02F0DC469B1EC013 /* PercolateWidget */ = {
+			isa = PBXGroup;
+			children = (
+				B96F3016A5DA40BBF3C51BED /* Assets.xcassets */,
+				FB20F2596824E16EA85393FC /* Info.plist */,
+				99BCD6A36D8F69907A20D718 /* PercolateWidget.entitlements */,
+				0C54A49B9895D8DFF84ECBBB /* PercolateWidget.swift */,
+				85A518AECCE764F7249FF2F0 /* Localizable.strings */,
+			);
+			path = PercolateWidget;
+			sourceTree = "<group>";
+		};
+		81481E075C43178CEAB72C6D /* percolate-helper */ = {
+			isa = PBXGroup;
+			children = (
+				B884D5EF73728575AE4FD9E8 /* Info.plist */,
+				33F88FE2EA23EF6B9698E550 /* main.swift */,
+			);
+			path = "percolate-helper";
+			sourceTree = "<group>";
+		};
+		814F9B68206FA00274EBBE42 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				EED7B941EC03210FC050F170 /* Percolate */,
+				C19978A72E8B2770ABE7C010 /* percolate-cli */,
+				81481E075C43178CEAB72C6D /* percolate-helper */,
+				B607457C9242B1CF16D42A7F /* percolate-mcp */,
+				56F6782A02F0DC469B1EC013 /* PercolateWidget */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		AE6DAF98AC4080F4FF8E1BC2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1DBC7CC4C4F35D2E4A45DD07 /* percolate-cli */,
+				0DC783A541B293BA45E0767C /* percolate-helper */,
+				4E1F71F8FD7D9E8DA4D926A6 /* percolate-mcp */,
+				C60301E417B4322772B2CD53 /* Percolate.app */,
+				BDD1FFAE672C8F43A1AEF0C1 /* PercolateWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B607457C9242B1CF16D42A7F /* percolate-mcp */ = {
+			isa = PBXGroup;
+			children = (
+				56F2527CC955EAB7EEEFF9DD /* main.swift */,
+			);
+			path = "percolate-mcp";
+			sourceTree = "<group>";
+		};
+		C19978A72E8B2770ABE7C010 /* percolate-cli */ = {
+			isa = PBXGroup;
+			children = (
+				D09690F8F7B1A7981FE939D1 /* main.swift */,
+			);
+			path = "percolate-cli";
+			sourceTree = "<group>";
+		};
+		EA49A678934CF2AC45433D76 = {
+			isa = PBXGroup;
+			children = (
+				06BB47BBFDAA790824945179 /* Packages */,
+				814F9B68206FA00274EBBE42 /* Sources */,
+				AE6DAF98AC4080F4FF8E1BC2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EED7B941EC03210FC050F170 /* Percolate */ = {
+			isa = PBXGroup;
+			children = (
+				84A9D07D46B7842A6245634A /* AboutView.swift */,
+				C7745F07262D420ED4E285FC /* AdminAuthNote.swift */,
+				F5BACFFDD7A12472906473EE /* AgentBrands.xcassets */,
+				81D8C2270C9422E88EAFD8E8 /* AgentHookConnectionRow.swift */,
+				789BE895C34F6C3E4DE0137B /* AgentSkill */,
+				98850B560CAD5CA4C033E174 /* AppIcon.icon */,
+				A681E37B9E2FF9E9DFC7F1B4 /* AppInfo.swift */,
+				65F4D8FCFCAD045605821462 /* AppIntents.swift */,
+				68BED7BFE3795521A05F26D1 /* AppLanguage.swift */,
+				2661B0618496B543381544C2 /* AppModel.swift */,
+				CD6E32C12D7058827DD98E59 /* AppRelocator.swift */,
+				9386F918F1D4801F059A97F2 /* AutomationSyncController.swift */,
+				00165F600C7365692C01162C /* AWDLStatusStyle.swift */,
+				B6B64DE0A498B39353CEE895 /* BatteryThresholdSlider.swift */,
+				A603F35F96BD0811E98CDCF5 /* BluetoothAuthorizer.swift */,
+				8F3B3B9B7E5AAC683D984166 /* BrandCupMark.swift */,
+				D5CB935F300113921796F22A /* BrandCupViews.swift */,
+				DC5DF364FF978813FF3E0FFF /* BrewingCupView.swift */,
+				D3D5E6C7F5C7684A30C96BA6 /* BrightnessBackend.swift */,
+				2CF3847BB0A541207EB06196 /* CalendarAuthorizer.swift */,
+				8213803D4E4F4BF8ADB9636D /* CheckRow.swift */,
+				39399BDB0BC0C581E952614F /* FanTestView.swift */,
+				B1292467B0AD0228BA68E082 /* FocusConnection.swift */,
+				E2C5527A808AB1716C147CE6 /* FocusRuleEditor.swift */,
+				BF92A0151EBFE5B96C132FDE /* FocusSetupGuide.swift */,
+				96757107A455BB537CBB926B /* GlobalHotKey.swift */,
+				7C1847D48EC90B526F6B4A2C /* HelperAttentionView.swift */,
+				262BC4687622D7638C28D007 /* HelperFeatureNotice.swift */,
+				0016878F89E2E9563B081B60 /* HelperLockedRow.swift */,
+				39B6BB6459672FC939310428 /* HelperManager.swift */,
+				EB124F55281832C1D8AF922B /* HelperSetupView.swift */,
+				4D88B87851D89F3B536855EF /* HotspotPreferencesSection.swift */,
+				06CA83A25B67884EE1ACC660 /* Info.plist */,
+				6D6B00762FD38ADFC3BBDBF4 /* io.github.oenderg.percolate.helper.plist */,
+				C3FA853B9767282D671FE819 /* KeyboardCleanerView.swift */,
+				C42E62179DCDC537D1E3A942 /* KPBrightness.h */,
+				EFE50719862EB5F870FFAB84 /* KPBrightness.m */,
+				1E561E98F1764058DF396FDC /* KPHIDSensors.h */,
+				A0467404A0FDE14EC36854B5 /* KPHIDSensors.m */,
+				1DAA552956C9B9BF3C48A076 /* KPKeyboardBrightness.h */,
+				2E1DB52947B21CB36C9C9993 /* KPKeyboardBrightness.m */,
+				5210536CDC8DACAD31F1E820 /* KPVirtualDisplay.h */,
+				0A0C8AF15D4A6B4743382C10 /* KPVirtualDisplay.m */,
+				24706DEC7A29BBDB9FDB70C1 /* Localization.swift */,
+				BEC7CCE382266B8A0F0CD6CC /* LocationAuthorizer.swift */,
+				7596F10933F1DE33E4C6E297 /* LoginItem.swift */,
+				902AE8C3AAEC7CC24A3F201D /* MenuBarContent.swift */,
+				1460BBD18878A7D9B607E19E /* MenuBarLabel.swift */,
+				D9215CC880F4057A0909DAE5 /* MenuCustomizationView.swift */,
+				D763C5B819B8C42D976669F5 /* MenuPanelSnapshot.swift */,
+				5143A79B98AA8676D3B26E82 /* Percolate Focus.shortcut */,
+				775F194DD13B00388340F253 /* Percolate-Bridging-Header.h */,
+				17A294058362B5F63F59A270 /* Percolate.entitlements */,
+				7BAC58645FBE3E96CC10E6FA /* PercolateApp.swift */,
+				C6304791676E91810986691D /* PermissionChecksBuilder.swift */,
+				DBBB522690E7A55ACB4ED1C4 /* PreferencesView.swift */,
+				FC6AA99F930496C1E56D2868 /* ProcessWakeTime.swift */,
+				1DF0D99996206DE191C1D192 /* QuitSleepModal.swift */,
+				119567D8DF62F5ECFF9A4406 /* ReminderNotifier.swift */,
+				87ED5DF40CFA64A4BF2DC07D /* RulesView.swift */,
+				9CE2B0AE2BDCFAA3D661DA73 /* SessionTicker.swift */,
+				D32C526169627FB087F26B70 /* SettingsRows.swift */,
+				888E3B14F8D946F1FF724035 /* SetupView.swift */,
+				4CF93A9C4AD30E863EAB36D9 /* ShortcutRecorder.swift */,
+				98466521A6F1509472FC1977 /* SparkFrames.swift */,
+				ABC0D4856AAB25156E9B02A0 /* StaleBundleCleaner.swift */,
+				79AA367D9CBB6D22AE6267D2 /* StatusItemBridge.swift */,
+				B3BBA7B7E9BA9CC1F9CE22CB /* StreamingSetupView.swift */,
+				293B2D78C81506D1177A121E /* Theme.swift */,
+				655F63DAC5EF4419D3F0B678 /* ThermalBackends.swift */,
+				F8AD39234A4A001089D27CCE /* ThermalSensorPicker.swift */,
+				8EE533C02F78D49990D51053 /* Updater.swift */,
+				FB3BF2212B10A9DA5304343F /* VirtualDisplayBackend.swift */,
+				FF9B58EBAA8E9497FFCCDF25 /* WelcomeView.swift */,
+				D5D6D358676A13A53EC7DAA7 /* WidgetCommandObserver.swift */,
+				F2362FD293F2E302E541925C /* WidgetIntents.swift */,
+				60F136B9907842FF8E692D1F /* WidgetStateSync.swift */,
+				996D4E9F580F7001AEAFFCEE /* WifiAssistantView.swift */,
+				9368F1BCA3A285B16A26FA81 /* WindowVisibility.swift */,
+				2017BDA9D1819335A652F110 /* Localizable.strings */,
+			);
+			path = Percolate;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0D2D11380D19FF3655F483DD /* PercolateWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8BD9046334AA3069CEBC2B41 /* Build configuration list for PBXNativeTarget "PercolateWidget" */;
+			buildPhases = (
+				3C1D0432706FF011E7A8B105 /* Sources */,
+				495806381C799E2886A72E41 /* Resources */,
+				CDBF78F0FB95D2C1DD4CD4AA /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PercolateWidget;
+			packageProductDependencies = (
+				15456A4CAADB622C87E0D0A7 /* PercolateCore */,
+			);
+			productName = PercolateWidget;
+			productReference = BDD1FFAE672C8F43A1AEF0C1 /* PercolateWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		677B71A8002A93E723BCFE0D /* percolate-mcp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4A8DFF4EC37960F61AF437BC /* Build configuration list for PBXNativeTarget "percolate-mcp" */;
+			buildPhases = (
+				393D10FA07DE6FE2AB13653F /* Sources */,
+				65D40CFE6E43E590871EC75B /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "percolate-mcp";
+			packageProductDependencies = (
+				EB5A88D07E50E3D101BE49E1 /* PercolateCore */,
+			);
+			productName = "percolate-mcp";
+			productReference = 4E1F71F8FD7D9E8DA4D926A6 /* percolate-mcp */;
+			productType = "com.apple.product-type.tool";
+		};
+		D571FC77A42C0861567EF0EE /* percolate-cli */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 37F4785A4E7CA84273F54E4C /* Build configuration list for PBXNativeTarget "percolate-cli" */;
+			buildPhases = (
+				6703E8B4113F2A13C83F6BC8 /* Sources */,
+				8C356528BB373753B9C90359 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "percolate-cli";
+			packageProductDependencies = (
+				C119CFDB9D89160EF87545F0 /* PercolateCore */,
+			);
+			productName = "percolate-cli";
+			productReference = 1DBC7CC4C4F35D2E4A45DD07 /* percolate-cli */;
+			productType = "com.apple.product-type.tool";
+		};
+		DAE47DB9E9C953A4AF916925 /* Percolate */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7BCF36A2EB10874685C2344E /* Build configuration list for PBXNativeTarget "Percolate" */;
+			buildPhases = (
+				37AA617BF1133EEED86F1B69 /* Sources */,
+				5BB67CF0D96E9C9E1832F770 /* Resources */,
+				F1323A0F406317E43D278CD3 /* CopyFiles */,
+				0D7031896EC8017B624D0CDE /* Frameworks */,
+				A8FC765F1803D842AC3FA1F3 /* Embed Foundation Extensions */,
+				2A8FB884724D5B099B0E4D65 /* Embed Dependencies */,
+				7058F6F58856D42D228DA551 /* Embed Dependencies */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7E1A4FA739F0972304B35A3C /* PBXTargetDependency */,
+				02D7958D45AB62A27F04AF74 /* PBXTargetDependency */,
+				D2CCAC3BE7870307D6D54AC2 /* PBXTargetDependency */,
+				0A7E548B5BA45246E9750B6C /* PBXTargetDependency */,
+			);
+			name = Percolate;
+			packageProductDependencies = (
+				72FD5419DA94AC7E88DDEFED /* PercolateCore */,
+			);
+			productName = Percolate;
+			productReference = C60301E417B4322772B2CD53 /* Percolate.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F1246BD210989B140A5C9B7D /* percolate-helper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 702BA7A88A3AE5774675B2E6 /* Build configuration list for PBXNativeTarget "percolate-helper" */;
+			buildPhases = (
+				59A1D032AF56F2C777B44E3D /* Sources */,
+				8159FE14774063A74D2B37F3 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "percolate-helper";
+			packageProductDependencies = (
+				77377B9ED11FD381D6438E5E /* PercolateCore */,
+			);
+			productName = "percolate-helper";
+			productReference = 0DC783A541B293BA45E0767C /* percolate-helper */;
+			productType = "com.apple.product-type.tool";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0B16D5FB62F14B0617813984 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					0D2D11380D19FF3655F483DD = {
+						ProvisioningStyle = Automatic;
+					};
+					677B71A8002A93E723BCFE0D = {
+						ProvisioningStyle = Automatic;
+					};
+					D571FC77A42C0861567EF0EE = {
+						ProvisioningStyle = Automatic;
+					};
+					DAE47DB9E9C953A4AF916925 = {
+						ProvisioningStyle = Automatic;
+					};
+					F1246BD210989B140A5C9B7D = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = EBF2F580E2546162BDC9521E /* Build configuration list for PBXProject "Percolate" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				de,
+				en,
+				es,
+				fr,
+				hu,
+				it,
+				ja,
+				ko,
+				pl,
+				"pt-BR",
+				ru,
+				tr,
+				uk,
+				"zh-Hans",
+				"zh-Hant",
+			);
+			mainGroup = EA49A678934CF2AC45433D76;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8EB8EA82EB270269F0136D5A /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AE6DAF98AC4080F4FF8E1BC2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DAE47DB9E9C953A4AF916925 /* Percolate */,
+				D571FC77A42C0861567EF0EE /* percolate-cli */,
+				677B71A8002A93E723BCFE0D /* percolate-mcp */,
+				F1246BD210989B140A5C9B7D /* percolate-helper */,
+				0D2D11380D19FF3655F483DD /* PercolateWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		495806381C799E2886A72E41 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA8D9CC5EB386CE928F3094D /* Assets.xcassets in Resources */,
+				27CDCFBE38526EDFDA96306E /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5BB67CF0D96E9C9E1832F770 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				58B737E8CD43E2D569C7ABA9 /* AgentBrands.xcassets in Resources */,
+				6C8EFA54A5092FF0D1707F08 /* AgentSkill in Resources */,
+				A90C0DD1EEDB29FF3817165B /* AppIcon.icon in Resources */,
+				B5650A7F22C455158D393B20 /* Localizable.strings in Resources */,
+				98D37BAF7C96F2A85CC019BF /* Percolate Focus.shortcut in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		37AA617BF1133EEED86F1B69 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C18A55A618DFF0B18591E2E3 /* AWDLStatusStyle.swift in Sources */,
+				47ED37E6102499841BAE7F34 /* AboutView.swift in Sources */,
+				9244D52695A19673DB8375AC /* AdminAuthNote.swift in Sources */,
+				384A725A3E88C8556DD82E67 /* AgentHookConnectionRow.swift in Sources */,
+				DDC71137CAD9026B661CA414 /* AppInfo.swift in Sources */,
+				446AEB12391582DE837FC388 /* AppIntents.swift in Sources */,
+				40315E1C99E4DF7C1C9F2CE8 /* AppLanguage.swift in Sources */,
+				743D94E3AB6889CCE77018CE /* AppModel.swift in Sources */,
+				C66626E3DD5673CE68BC34EA /* AppRelocator.swift in Sources */,
+				248023E71FADFF5F48906545 /* AutomationSyncController.swift in Sources */,
+				6CD772AA52A1077463E4D4CA /* BatteryThresholdSlider.swift in Sources */,
+				E0E9B5B6B424B83C61133EA5 /* BluetoothAuthorizer.swift in Sources */,
+				936721D9309A6E79507C9BEF /* BrandCupMark.swift in Sources */,
+				221853C34B6A06A2A325683E /* BrandCupViews.swift in Sources */,
+				490E5E32AC2C697EB5A7B114 /* BrewingCupView.swift in Sources */,
+				8D2E5A14D669D577F2BF99FC /* BrightnessBackend.swift in Sources */,
+				448B84953CAF0340E8F3F9C0 /* CalendarAuthorizer.swift in Sources */,
+				2A2E3E6EDEE31D8CBB7D940A /* CheckRow.swift in Sources */,
+				6CA35399B73C43CA57186953 /* FanTestView.swift in Sources */,
+				69A167359F8D8EEF80FC8DA8 /* FocusConnection.swift in Sources */,
+				9F0D977DFE9AC52F5AEA9873 /* FocusRuleEditor.swift in Sources */,
+				55A10D849CBE71F6D3834DE4 /* FocusSetupGuide.swift in Sources */,
+				A903053679966E4353289DD1 /* GlobalHotKey.swift in Sources */,
+				093E09EF2F242FB70A623EDD /* HelperAttentionView.swift in Sources */,
+				23F5458BF618CB90901BDE29 /* HelperFeatureNotice.swift in Sources */,
+				5EE1F410E86E6A17834E4433 /* HelperLockedRow.swift in Sources */,
+				E8D45524AC92C8B6091611AA /* HelperManager.swift in Sources */,
+				9CC57192789F034533D1BE26 /* HelperSetupView.swift in Sources */,
+				4A0593A59D7E1FE877132B67 /* HotspotPreferencesSection.swift in Sources */,
+				2CD7CF6EAF14F012088EC428 /* KPBrightness.m in Sources */,
+				7BF7B946BD52AF42A57E2E49 /* KPHIDSensors.m in Sources */,
+				3B343FC63800EAE9BFD12E13 /* KPKeyboardBrightness.m in Sources */,
+				B4EF76B35435EE8D2B99524D /* KPVirtualDisplay.m in Sources */,
+				E93E299B40DE43F68DE86A80 /* KeyboardCleanerView.swift in Sources */,
+				BB062C855E207146AB408371 /* Localization.swift in Sources */,
+				69CE2C227F188B46BAD0D4D8 /* LocationAuthorizer.swift in Sources */,
+				B4179B84BD718981FCDD40F8 /* LoginItem.swift in Sources */,
+				3C27EF964FC315451D8CF08E /* MenuBarContent.swift in Sources */,
+				3048385559AED684FE4C2DCB /* MenuBarLabel.swift in Sources */,
+				9E6453724427114638D100D6 /* MenuCustomizationView.swift in Sources */,
+				A57E3B3174FB482E0A27F3FD /* MenuPanelSnapshot.swift in Sources */,
+				8A1C05AEE0E146214D965C6A /* PercolateApp.swift in Sources */,
+				BC538DF443723FB407103B26 /* PermissionChecksBuilder.swift in Sources */,
+				27556CDB625106B7A4B461CB /* PreferencesView.swift in Sources */,
+				F630D7281D76215EFFF24740 /* ProcessWakeTime.swift in Sources */,
+				772781D5267DE47CADFD0F98 /* QuitSleepModal.swift in Sources */,
+				762197205D7D9EEA293E6D05 /* ReminderNotifier.swift in Sources */,
+				C2FC475A68D26CBD2F0AB01A /* RulesView.swift in Sources */,
+				8F089C8C690A481880817749 /* SessionTicker.swift in Sources */,
+				ED195D3F4F6FB0108156316A /* SettingsRows.swift in Sources */,
+				B625B2B152954E6D4EAD6D52 /* SetupView.swift in Sources */,
+				F674BD0F402076F249A9E6C0 /* ShortcutRecorder.swift in Sources */,
+				615ACDED8759B18E099420B6 /* SparkFrames.swift in Sources */,
+				8755297A0D55A82B40CE0469 /* StaleBundleCleaner.swift in Sources */,
+				F02E1DB07B13B37339E95E46 /* StatusItemBridge.swift in Sources */,
+				CC94E88E34E11B50BA514E32 /* StreamingSetupView.swift in Sources */,
+				2E0B38F723CFB7D9C7F948A4 /* Theme.swift in Sources */,
+				2836FB2EB4D980560E9A3888 /* ThermalBackends.swift in Sources */,
+				5393C1B1145E05FCD05E8ACD /* ThermalSensorPicker.swift in Sources */,
+				1DB6E842DAA00AFCBFCD5F23 /* Updater.swift in Sources */,
+				2163A139B5C8E0DAC840664B /* VirtualDisplayBackend.swift in Sources */,
+				B332FDEA8D18E168918139AE /* WelcomeView.swift in Sources */,
+				E0EE1F324FBE7A19747FEAAA /* WidgetCommandObserver.swift in Sources */,
+				A80D2D3535342D873CE02052 /* WidgetIntents.swift in Sources */,
+				071042C8C2541275C0179E9F /* WidgetStateSync.swift in Sources */,
+				97768260F00FC463CEC4024F /* WifiAssistantView.swift in Sources */,
+				B48FDB34A54A32986CBB2A46 /* WindowVisibility.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		393D10FA07DE6FE2AB13653F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5460610A563E21F885EFC48D /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3C1D0432706FF011E7A8B105 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7B509589ADA5CEA4B0484FE0 /* BrandCupMark.swift in Sources */,
+				8CBD685D99B29D9A90BBA085 /* PercolateWidget.swift in Sources */,
+				CC4FB63ED1DA705103F4D8DA /* WidgetIntents.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		59A1D032AF56F2C777B44E3D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F4D14E4475B9FCB983D937E8 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6703E8B4113F2A13C83F6BC8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0E623C28253C57E2C93B3AD4 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		02D7958D45AB62A27F04AF74 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D571FC77A42C0861567EF0EE /* percolate-cli */;
+			targetProxy = F09BD8F7C8D3DB9C099C10B2 /* PBXContainerItemProxy */;
+		};
+		0A7E548B5BA45246E9750B6C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 677B71A8002A93E723BCFE0D /* percolate-mcp */;
+			targetProxy = 631C178752CB990171FDEA7A /* PBXContainerItemProxy */;
+		};
+		7E1A4FA739F0972304B35A3C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0D2D11380D19FF3655F483DD /* PercolateWidget */;
+			targetProxy = 43832840B8ED7B91622654DB /* PBXContainerItemProxy */;
+		};
+		D2CCAC3BE7870307D6D54AC2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F1246BD210989B140A5C9B7D /* percolate-helper */;
+			targetProxy = F7363048C2547500E928CF16 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		2017BDA9D1819335A652F110 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				1AA06CFCBF36876D919C104F /* de */,
+				2995F8642483702313589941 /* en */,
+				E0806D435185C4DF51B01A9A /* es */,
+				136BC32C4E07DE56CB9F8D76 /* fr */,
+				DC926A7F4E816AB85FEC334A /* hu */,
+				C44CB97D0CF1EB043BB825BF /* it */,
+				24C1B5E3C06EB3F9218050AC /* ja */,
+				257EE973A51716FFB7F385EF /* ko */,
+				987C1CDB74069B5222FD12B0 /* pl */,
+				567F6891BD42D78596AB6072 /* pt-BR */,
+				4FD5AC5CB130352B708F2E9A /* ru */,
+				DF96F93210CDA4B9D79B0CC3 /* tr */,
+				E235E3A340E10FA63337807B /* uk */,
+				018F255F10DC3CDD7FE747E6 /* zh-Hans */,
+				1CC7C5CA90DFB362F9251678 /* zh-Hant */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		85A518AECCE764F7249FF2F0 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				35547884DB80F88BC6B336A7 /* de */,
+				3F4BCEF03444F4CBA5C22112 /* en */,
+				A03B8041F6CFEFF824FDDAF1 /* es */,
+				D6CC8FA1BBD59FEB6791315F /* fr */,
+				DBAA81238A8BC668271445EF /* hu */,
+				D482244F24CAC556001F02DA /* it */,
+				7E23ABB9CCC6A1F3DD98F12A /* ja */,
+				17B2476A358CB4938971A164 /* ko */,
+				8097DE76F6D1F48C5C0B64FA /* pl */,
+				89281267ECF1D2B27A476D3D /* pt-BR */,
+				BBBF8E11BE819189843E06F0 /* ru */,
+				9B85DCC6C07D3A6515FF7087 /* tr */,
+				4DF0D59A985A292389BD215D /* uk */,
+				3252BC8FE20B79709F3C8287 /* zh-Hans */,
+				A433982E5F87537D8F9023AA /* zh-Hant */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		02875BE81BF19B2F88F0608F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.oenderg.percolate-mcp";
+				PRODUCT_NAME = "percolate-mcp";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		2972F7930A77EBBBB200252C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.oenderg.percolate-cli";
+				PRODUCT_NAME = percolate;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		39EA6106A0C566EF085FEF1A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Sources/percolate-helper/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.oenderg.percolate.helper;
+				PRODUCT_NAME = "percolate-helper";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		5EE6B3081A54A410AC51C36C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Sources/percolate-helper/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.oenderg.percolate.helper;
+				PRODUCT_NAME = "percolate-helper";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		76606ECFDAD5F69074044E26 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Sources/PercolateWidget/PercolateWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 467;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Sources/PercolateWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.31.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.oenderg.percolate.widget;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		7EAD1FA2EE350ABA6566A46C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.oenderg.percolate-cli";
+				PRODUCT_NAME = percolate;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		851C53CFA44383170CB1673A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		9F49553E7DC31A8A9270F73F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B0F46FE03A4804A0631F2707 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Sources/PercolateWidget/PercolateWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 467;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Sources/PercolateWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.31.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.oenderg.percolate.widget;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		B5F0C3C1D4083F84EB9D08FD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Sources/Percolate/Percolate.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 467;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Sources/Percolate/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.31.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.oenderg.percolate;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "Sources/Percolate/Percolate-Bridging-Header.h";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		DB5BE39C55A136799D3CA0A9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Sources/Percolate/Percolate.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 467;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Sources/Percolate/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.31.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.oenderg.percolate;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "Sources/Percolate/Percolate-Bridging-Header.h";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		E711BC1EE04D91626A7C8DE3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.oenderg.percolate-mcp";
+				PRODUCT_NAME = "percolate-mcp";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		37F4785A4E7CA84273F54E4C /* Build configuration list for PBXNativeTarget "percolate-cli" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2972F7930A77EBBBB200252C /* Debug */,
+				7EAD1FA2EE350ABA6566A46C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4A8DFF4EC37960F61AF437BC /* Build configuration list for PBXNativeTarget "percolate-mcp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E711BC1EE04D91626A7C8DE3 /* Debug */,
+				02875BE81BF19B2F88F0608F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		702BA7A88A3AE5774675B2E6 /* Build configuration list for PBXNativeTarget "percolate-helper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				39EA6106A0C566EF085FEF1A /* Debug */,
+				5EE6B3081A54A410AC51C36C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7BCF36A2EB10874685C2344E /* Build configuration list for PBXNativeTarget "Percolate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DB5BE39C55A136799D3CA0A9 /* Debug */,
+				B5F0C3C1D4083F84EB9D08FD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8BD9046334AA3069CEBC2B41 /* Build configuration list for PBXNativeTarget "PercolateWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B0F46FE03A4804A0631F2707 /* Debug */,
+				76606ECFDAD5F69074044E26 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EBF2F580E2546162BDC9521E /* Build configuration list for PBXProject "Percolate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9F49553E7DC31A8A9270F73F /* Debug */,
+				851C53CFA44383170CB1673A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		8EB8EA82EB270269F0136D5A /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		15456A4CAADB622C87E0D0A7 /* PercolateCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PercolateCore;
+		};
+		72FD5419DA94AC7E88DDEFED /* PercolateCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PercolateCore;
+		};
+		77377B9ED11FD381D6438E5E /* PercolateCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PercolateCore;
+		};
+		C119CFDB9D89160EF87545F0 /* PercolateCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PercolateCore;
+		};
+		EB5A88D07E50E3D101BE49E1 /* PercolateCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PercolateCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 0B16D5FB62F14B0617813984 /* Project object */;
+}
