@@ -1,0 +1,77 @@
+name: Nightly
+
+# Every push to main builds this fork as Percolate (see fork/rebrand.py) and
+# publishes it as a prerelease. A newer push cancels a build still running.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: nightly
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  nightly:
+    name: Build and publish
+    if: github.ref == 'refs/heads/main'
+    runs-on: xcode-27
+    timeout-minutes: 45
+    permissions:
+      contents: write # create the release and its tag
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the build number is the commit count
+          persist-credentials: false
+      - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+        with:
+          xcode-version: '27.0'
+      - name: Rename to Percolate
+        run: |
+          BUILD="$(git rev-list --count HEAD)"
+          python3 fork/rebrand.py --build "$BUILD"
+          echo "BUILD=$BUILD" >> "$GITHUB_ENV"
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Checks
+        run: |
+          read -r VERSION _ < <(bash scripts/check-versions.sh)
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          python3 tools/localization/check_all.py
+          python3 scripts/check-location-permission.py
+      - name: Core tests
+        timeout-minutes: 15
+        run: swift test --skip HelperConnectionTests
+      - name: XPC rendezvous tests, separately scheduled
+        timeout-minutes: 5
+        run: swift test --filter HelperConnectionTests
+      # Ad-hoc signed: this fork has no Developer ID certificate.
+      - name: Build
+        run: |
+          xcodebuild build \
+            -project Percolate.xcodeproj -scheme Percolate \
+            -configuration Release -destination 'generic/platform=macOS' \
+            -derivedDataPath build/dd \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
+          APP=build/dd/Build/Products/Release/Percolate.app
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          mkdir -p dist
+          ditto -c -k --keepParent "$APP" "dist/Percolate-$VERSION-nightly.$BUILD.zip"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > build/notes.md <<EOF
+          Percolate is an unofficial fork of [Keepresso](https://github.com/gyorgysh/keepresso). It is not affiliated with or endorsed by the Keepresso project or pueev OÜ.
+
+          Built from ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}, based on Keepresso $VERSION. Ad-hoc signed and not notarized by Apple.
+          EOF
+          gh release create "nightly-$BUILD" "dist/Percolate-$VERSION-nightly.$BUILD.zip" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Percolate $VERSION nightly $BUILD" --notes-file build/notes.md
