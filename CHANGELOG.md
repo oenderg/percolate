@@ -20,6 +20,10 @@ Versions follow [Semantic Versioning](https://semver.org).
   or from any agent in the minute after a sleep or wake: the CPU has to stay
   busy across several scans. Hooks and session writes still start at once,
   and an agent interrupted by a sleep keeps the Mac awake while it resumes.
+- OpenCode 2 now counts as working while its database says a session is
+  running, not when the database changes. Loading a project or refreshing a
+  login no longer starts a session, and a quiet turn keeps the Mac awake for
+  up to an hour without a new message.
 - OpenCode reconnecting its MCP servers no longer counts as agent work. The
   tool lists it stores on each reconnect are ignored, like its model catalog.
 - An idle OpenCode background server (`opencode serve`) no longer keeps the

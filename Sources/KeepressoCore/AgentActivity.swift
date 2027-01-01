@@ -99,7 +99,7 @@ public struct AgentSession: Equatable, Hashable, Sendable {
 public enum AgentSignal: String, Codable, Equatable, Sendable, CaseIterable {
     /// An installed lifecycle hook reported it.
     case hook
-    /// The agent's own session data was just written.
+    /// The agent's own session data was just written, or says it is running.
     case file
     /// Its processes used CPU.
     case cpu
@@ -525,7 +525,9 @@ public final class PSAgentActivityMonitor: AgentActivityMonitoring, @unchecked S
         case "bionic":
             return bionicSessionWrite(home: home)
         case "opencode", "opencode2":
-            return opencodeStoreWrite(home: home)
+            return opencodeStoreWrite(
+                home: home, environment: environment,
+                runningSince: ClaudeProcessStatus.processStartTime(pid))
         case "kilo":
             return kiloStoreWrite(home: home)
         case "hermes":
@@ -616,26 +618,37 @@ public final class PSAgentActivityMonitor: AgentActivityMonitoring, @unchecked S
 
     static func opencodeStoreWrite(
         home: String = NSHomeDirectory(),
-        environment: [String: String] = ProcessInfo.processInfo.environment
+        environment: [String: String] = ProcessInfo.processInfo.environment,
+        now: Date = Date(),
+        runningSince: Date? = nil
     ) -> Date? {
         if let override = environment["OPENCODE_DATA_DIR"], !override.isEmpty {
-            return opencodeSessionWrite(in: override)
+            return opencodeSessionWrite(in: override, now: now, runningSince: runningSince)
         }
         let candidates = [
             "\(home)/.local/share/opencode",
             "\(home)/Library/Application Support/opencode",
         ]
-        return candidates.compactMap { opencodeSessionWrite(in: $0) }.max()
+        return candidates.compactMap {
+            opencodeSessionWrite(in: $0, now: now, runningSince: runningSince)
+        }.max()
     }
 
-    /// An idle OpenCode server writes to the same database on its own: it
-    /// refreshes its model catalog, and it stores each MCP server's tool list
-    /// every time it reconnects. A write made at that moment is housekeeping,
-    /// not agent work.
-    static func opencodeSessionWrite(in directory: String) -> Date? {
+    /// Where the database says which sessions are running, that decides (see
+    /// ``opencodeRecord(database:now:runningSince:)``) and file times are no
+    /// evidence. Otherwise a write counts, unless it is housekeeping: an idle
+    /// OpenCode server refreshes its model catalog, and stores each MCP
+    /// server's tool list every time it reconnects.
+    static func opencodeSessionWrite(
+        in directory: String, now: Date, runningSince: Date?
+    ) -> Date? {
+        let database = (directory as NSString).appendingPathComponent("opencode.db")
+        if case .read(let activity) = opencodeRecord(
+            database: database, now: now, runningSince: runningSince) {
+            return activity
+        }
         guard let written = newestSqliteStoreWrite(in: directory, basename: "opencode.db")
         else { return nil }
-        let database = (directory as NSString).appendingPathComponent("opencode.db")
         if let housekeeping = opencodeHousekeepingWrite(database: database),
            abs(written.timeIntervalSince(housekeeping)) <= housekeepingWriteTolerance {
             return nil
@@ -649,10 +662,8 @@ public final class PSAgentActivityMonitor: AgentActivityMonitoring, @unchecked S
     /// `nil` when the database can't be read or has neither row. The
     /// connection is read-only.
     static func opencodeHousekeepingWrite(database: String) -> Date? {
-        var handle: OpaquePointer?
+        guard let handle = openReadOnly(database) else { return nil }
         defer { sqlite3_close(handle) }
-        guard sqlite3_open_v2(database, &handle, SQLITE_OPEN_READONLY, nil) == SQLITE_OK
-        else { return nil }
         var statement: OpaquePointer?
         defer { sqlite3_finalize(statement) }
         // Two key ranges, each ending one character past its prefix.
