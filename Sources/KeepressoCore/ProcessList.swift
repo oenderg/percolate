@@ -55,7 +55,12 @@ public final class PSProcessLister: ProcessListing {
 
     /// Returns once a refresh already under way has landed. For tests: a fetch
     /// that was called has not necessarily been recorded yet.
-    func finishRefresh() { refreshQueue.sync {} }
+    /// Suspends rather than blocks, so it never holds up a pool thread.
+    func finishRefresh() async {
+        await withCheckedContinuation { landed in
+            refreshQueue.async { landed.resume() }
+        }
+    }
 
     public var current: [String] {
         let (snapshot, requestedGeneration) = withLock { () -> ([String], UInt64?) in

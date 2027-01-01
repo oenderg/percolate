@@ -104,7 +104,7 @@ private func eventually(_ condition: @escaping () -> Bool) async -> Bool {
 
     _ = lister.current
     #expect(await eventually { stub.callCount == 1 })
-    lister.finishRefresh()
+    await lister.finishRefresh()
 
     clock.advance(2)
     for _ in 0 ..< 5 { #expect(lister.current == ["node server.js"]) }
@@ -118,7 +118,7 @@ private func eventually(_ condition: @escaping () -> Bool) async -> Bool {
 
     _ = lister.current
     #expect(await eventually { stub.callCount == 1 })
-    lister.finishRefresh()
+    await lister.finishRefresh()
 
     stub.output = "new"
     clock.advance(4)
@@ -150,7 +150,7 @@ private func eventually(_ condition: @escaping () -> Bool) async -> Bool {
     clock.advance(4)
     #expect(lister.current == ["node server.js"])
     #expect(await eventually { stub.callCount == 2 })
-    lister.finishRefresh()
+    await lister.finishRefresh()
     #expect(lister.current == ["node server.js"])
 
     stub.output = "recovered"
@@ -167,7 +167,7 @@ private func eventually(_ condition: @escaping () -> Bool) async -> Bool {
 
     _ = lister.current
     #expect(await eventually { stub.callCount == 1 })
-    lister.finishRefresh()
+    await lister.finishRefresh()
     #expect(lister.current.isEmpty)
 
     stub.output = "recovered"
