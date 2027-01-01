@@ -53,6 +53,10 @@ public final class PSProcessLister: ProcessListing {
         return withLock { !waitingForFreshSnapshot }
     }
 
+    /// Returns once a refresh already under way has landed. For tests: a fetch
+    /// that was called has not necessarily been recorded yet.
+    func finishRefresh() { refreshQueue.sync {} }
+
     public var current: [String] {
         let (snapshot, requestedGeneration) = withLock { () -> ([String], UInt64?) in
             let isStale = lastFetch.map { now().timeIntervalSince($0) >= ttl } ?? true
