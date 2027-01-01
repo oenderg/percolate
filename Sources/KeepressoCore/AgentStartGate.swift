@@ -2,15 +2,16 @@ import Foundation
 
 /// Holds back work that only a short CPU burst suggests, where bursts are
 /// known to mislead: under a shared server, whose helper processes restart on
-/// their own, and for any agent just after a sleep or wake. There, CPU has to
+/// their own, in an idle Claude app session running a shell command, and for
+/// any agent just after a sleep or wake. There, CPU has to
 /// last before it may START a session. Hooks and session writes start at once,
 /// and stopping is still decided by ``AgentActivityTrigger/step``.
 ///
 /// So that this never costs a real task its keep-awake, two things outlast a
 /// discard of the readings:
 /// - A recently trusted agent skips confirmation. Only a hook, a session
-///   write, confirmed CPU, or an ordinary verdict for an agent that is not a
-///   shared server earns that trust. A verdict this memory or the resume rule
+///   write, confirmed CPU, or an ordinary verdict from CPU that needs no
+///   confirmation earns that trust. A verdict this memory or the resume rule
 ///   allowed never renews it, or restarting helpers would chain forever.
 /// - An agent interrupted by the sleep counts as working for a little while
 ///   after it, so the Mac does not drop off before it can show itself.
@@ -198,7 +199,7 @@ struct AgentStartGate {
             return !awaiting || record.interrupted
         }()
         let guarded = cpuDecides && !session.hasFreshEvidence
-            && (session.sharedServer || awaiting)
+            && (session.needsConfirmation || awaiting)
         // Only the start is guarded: a working session stops by today's rules.
         if guarded && !previous.isWorking {
             state.isWorking = confirmed || (remembered && stepped.isWorking)
@@ -223,7 +224,7 @@ struct AgentStartGate {
             track.startedFromMemory = true
         }
         let trusted = state.isWorking && (strong || confirmed || (
-            !session.sharedServer && !inWindow
+            !session.needsConfirmation && !inWindow
                 && !track.awaitsConfirmation && !track.startedFromMemory))
 
         var resumed = false

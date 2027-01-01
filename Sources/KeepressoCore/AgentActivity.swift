@@ -41,6 +41,17 @@ public struct AgentSession: Equatable, Hashable, Sendable {
     /// helpers restart on their own, so their CPU alone must last before it
     /// starts work. See ``AgentStartGate``.
     public var sharedServer: Bool
+    /// The session the hook record belongs to.
+    public var hookSessionId: String?
+    /// The CPU of the Bash tool's shells under a Claude process, `nil` when
+    /// none is running.
+    public var toolShellCPU: Double?
+    /// ``cpuPercent`` holds only ``toolShellCPU``: an idle Claude app session
+    /// running a shell command.
+    public var countsOnlyToolShells = false
+
+    /// Whether CPU alone must last before it starts work.
+    var needsConfirmation: Bool { sharedServer || countsOnlyToolShells }
 
     public init(
         pid: Int32,
@@ -197,6 +208,8 @@ public final class PSAgentActivityMonitor: AgentActivityMonitoring, @unchecked S
     private let evidence: @Sendable (_ agent: String, _ cwd: String?, _ pid: Int32) -> Date?
     private let hookRecords: @Sendable (_ now: Date) -> [AgentHooks.HookRecord]
     private let classifyOrigin: @Sendable (_ pid: Int32) -> AgentHooks.HookSessionOrigin?
+    private let claudeStatus: @Sendable (_ pid: Int32) -> ClaudeProcessStatus?
+    private let claudeSessionWrite: @Sendable (_ sessionId: String) -> Date?
     private let lock = NSLock()
     private var cached: AgentSnapshot = .empty
     private var lastFetch: Date?
@@ -240,7 +253,9 @@ public final class PSAgentActivityMonitor: AgentActivityMonitoring, @unchecked S
             PSAgentActivityMonitor.transcriptActivity(agent: $0, cwd: $1, pid: $2)
         },
         hookRecords: @escaping @Sendable (_ now: Date) -> [AgentHooks.HookRecord] = { defaultHookRecords(now: $0) },
-        classifyOrigin: @escaping @Sendable (_ pid: Int32) -> AgentHooks.HookSessionOrigin? = { AgentHooks.classifyOrigin(abovePid: $0) }
+        classifyOrigin: @escaping @Sendable (_ pid: Int32) -> AgentHooks.HookSessionOrigin? = { AgentHooks.classifyOrigin(abovePid: $0) },
+        claudeStatus: @escaping @Sendable (_ pid: Int32) -> ClaudeProcessStatus? = { ClaudeProcessStatus.read(pid: $0) },
+        claudeSessionWrite: @escaping @Sendable (_ sessionId: String) -> Date? = { PSAgentActivityMonitor.claudeSessionWrite(sessionId: $0) }
     ) {
         self.ttl = ttl
         self.now = now
@@ -248,6 +263,8 @@ public final class PSAgentActivityMonitor: AgentActivityMonitoring, @unchecked S
         self.evidence = evidence
         self.hookRecords = hookRecords
         self.classifyOrigin = classifyOrigin
+        self.claudeStatus = claudeStatus
+        self.claudeSessionWrite = claudeSessionWrite
     }
 
     public func invalidate() {
@@ -337,6 +354,12 @@ public final class PSAgentActivityMonitor: AgentActivityMonitoring, @unchecked S
                 sessions[index].hookState = nil
                 sessions[index].hookDetail = nil
             }
+        }
+        for index in sessions.indices
+        where sessions[index].agent == "claude" && !sessions[index].evidenceOnly {
+            sessions[index] = Self.applyingClaudeStatus(
+                claudeStatus(sessions[index].pid), to: sessions[index],
+                lastWrite: claudeSessionWrite, now: scanTime)
         }
         sessions = Self.suppressingHookCoveredEvidenceHosts(
             sessions, hookRecords: hookRecords)
@@ -438,6 +461,7 @@ public final class PSAgentActivityMonitor: AgentActivityMonitoring, @unchecked S
         session.hookState = record.state
         session.hookDetail = record.detail
         session.hookUpdatedAt = record.updatedAt
+        session.hookSessionId = record.sessionId
         if let origin = record.origin { session.origin = origin }
     }
 
@@ -1044,7 +1068,7 @@ public final class PSAgentActivityMonitor: AgentActivityMonitoring, @unchecked S
         return direct
     }
 
-    private static func newestModification(in path: String) -> Date? {
+    static func newestModification(in path: String) -> Date? {
         let manager = FileManager.default
         guard let names = try? manager.contentsOfDirectory(atPath: path) else { return nil }
         var newest: Date?
@@ -1101,6 +1125,7 @@ public final class PSAgentActivityMonitor: AgentActivityMonitoring, @unchecked S
         var matched: [Int32: String] = [:]
         var evidenceOnly: Set<Int32> = []
         for sample in samples {
+            if isDisclaimerWrapper(sample, pathOf: pathOf) { continue }
             if let agent = agentName(for: sample.command, agents: agents)
                 ?? resolvedAgentName(for: sample, agents: agents, pathOf: pathOf) {
                 if agent == "muse", isMuseSessionMessageCommand(sample.command) {
@@ -1146,6 +1171,21 @@ public final class PSAgentActivityMonitor: AgentActivityMonitoring, @unchecked S
             return total
         }
 
+        func toolShellCPU(under root: Int32) -> Double? {
+            var total: Double?
+            var visited: Set<Int32> = [root]
+            var stack = children[root] ?? []
+            while let pid = stack.popLast() {
+                guard visited.insert(pid).inserted else { continue }
+                if byPid[pid]?.command.contains(toolShellMarker) == true {
+                    total = (total ?? 0) + subtreeCPU(of: pid)
+                } else {
+                    stack.append(contentsOf: children[pid] ?? [])
+                }
+            }
+            return total
+        }
+
         return matched.keys
             .filter { !hasMatchedAncestor($0) }
             .sorted()
@@ -1155,14 +1195,32 @@ public final class PSAgentActivityMonitor: AgentActivityMonitoring, @unchecked S
                 // tool processes under it count.
                 let sharedServer = isSharedServer(agent: agent, command: sample.command)
                 let ownIdleCPU = sharedServer ? sample.pcpu : 0
-                return AgentSession(
+                var session = AgentSession(
                     pid: pid, agent: agent, tty: sample.tty,
                     cpuPercent: evidenceOnly.contains(pid)
                         ? 0 : max(subtreeCPU(of: pid) - ownIdleCPU, 0),
                     origin: evidenceOnly.contains(pid) ? .ide : nil,
                     evidenceOnly: evidenceOnly.contains(pid),
                     sharedServer: sharedServer)
+                if agent == "claude" { session.toolShellCPU = toolShellCPU(under: pid) }
+                return session
             }
+    }
+
+    /// In the command line of every shell Claude Code's Bash tool starts,
+    /// background commands included.
+    static let toolShellMarker = "shell-snapshots/snapshot-"
+
+    /// The Claude app starts each agent under its `disclaimer` helper, passing
+    /// the agent's path as an argument. The helper is judged by its own
+    /// executable, so the real process is the session and matches its hooks.
+    static func isDisclaimerWrapper(
+        _ sample: ProcessSample, pathOf: (Int32) -> String?
+    ) -> Bool {
+        guard sample.command.contains("disclaimer") else { return false }
+        let executable = pathOf(sample.pid)
+            ?? sample.command.split(separator: " ").first.map(String.init) ?? ""
+        return executable.hasSuffix("/Helpers/disclaimer")
     }
 
     static func agentName(for command: String, agents: [String]) -> String? {
@@ -1280,7 +1338,19 @@ public final class AgentActivityTrigger: Trigger {
         /// while idle.
         public var episodeFloor: Double?
         public var isWorking = false
+        /// The readings are of a Claude app session's tool shells alone.
+        var countsToolShells = false
         public init() {}
+
+        /// With no shell there is nothing to count, so the idle level of tool
+        /// shells is known to be zero rather than learned.
+        static var idleToolShells: State {
+            var state = State()
+            state.average = 0
+            state.baseline = 0
+            state.countsToolShells = true
+            return state
+        }
     }
 
     /// One session with its live working/idle verdict, for the menu.
@@ -1367,7 +1437,10 @@ public final class AgentActivityTrigger: Trigger {
         next.reserveCapacity(sessions.count)
         var announced = false
         sessionStates = sessions.map { session in
-            let previous = smoothing[session.pid] ?? State()
+            var previous = smoothing[session.pid] ?? State()
+            if session.countsOnlyToolShells != previous.countsToolShells {
+                previous = session.countsOnlyToolShells ? .idleToolShells : State()
+            }
             let stepped = Self.step(
                 previous,
                 sample: session.cpuPercent,

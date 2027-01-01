@@ -12,6 +12,10 @@ Versions follow [Semantic Versioning](https://semver.org).
 
 ### Fixed
 
+- Claude app sessions are matched to their own hooks and to the status
+  Claude Code records, so a long thinking turn no longer reads as idle. An
+  idle session counts only its own shell commands, not its helpers, and a
+  turn stopped by hand no longer stays working.
 - Short CPU bursts no longer start an agent session under `opencode serve`,
   or from any agent in the minute after a sleep or wake: the CPU has to stay
   busy across several scans. Hooks and session writes still start at once,
