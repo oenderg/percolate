@@ -374,6 +374,7 @@ public struct TriggerFactory {
     private let focus: FocusMonitoring
     private let steam: SteamDownloadMonitoring
     private let now: () -> Date
+    private let uptime: () -> TimeInterval
     private let agentMonitor: PSAgentActivityMonitor?
     private let sharedPS: SharedPSSnapshot
 
@@ -396,7 +397,8 @@ public struct TriggerFactory {
         controllers: ControllerMonitoring = GCControllerMonitor(),
         focus: FocusMonitoring = FocusObservations(),
         steam: SteamDownloadMonitoring = FileSteamDownloadMonitor(),
-        now: @escaping () -> Date = Date.init
+        now: @escaping () -> Date = Date.init,
+        uptime: @escaping () -> TimeInterval = { ProcessInfo.processInfo.systemUptime }
     ) {
         let sharedPS = SharedPSSnapshot(now: now)
         self.sharedPS = sharedPS
@@ -432,6 +434,7 @@ public struct TriggerFactory {
         self.focus = focus
         self.steam = steam
         self.now = now
+        self.uptime = uptime
     }
 
     /// Skip transcript / hook / cwd decoration in the agent monitor when no
@@ -522,7 +525,9 @@ public struct TriggerFactory {
         case .agentActivity(let rule):
             let trigger = AgentActivityTrigger(
                 monitor: agents,
-                countWaitingAsWorking: rule.countWaitingAsWorking
+                countWaitingAsWorking: rule.countWaitingAsWorking,
+                now: now,
+                uptime: uptime
             )
             return rule.grace > 0
                 ? GracePeriodTrigger(wrapping: trigger, grace: rule.grace, now: now)

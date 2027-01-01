@@ -37,6 +37,10 @@ public struct AgentSession: Equatable, Hashable, Sendable {
     /// that burned nothing) and blipped to 0.9 while idle. A learned baseline
     /// can't rescue a signal that moves the wrong way.
     public var evidenceOnly: Bool
+    /// A background server that outlives its tasks (`opencode serve`): its
+    /// helpers restart on their own, so their CPU alone must last before it
+    /// starts work. See ``AgentStartGate``.
+    public var sharedServer: Bool
 
     public init(
         pid: Int32,
@@ -47,8 +51,10 @@ public struct AgentSession: Equatable, Hashable, Sendable {
         hookState: AgentHooks.HookSessionState? = nil,
         hookDetail: String? = nil,
         origin: AgentHooks.HookSessionOrigin? = nil,
-        evidenceOnly: Bool = false
+        evidenceOnly: Bool = false,
+        sharedServer: Bool = false
     ) {
+        self.sharedServer = sharedServer
         self.evidenceOnly = evidenceOnly
         self.pid = pid
         self.agent = agent
@@ -86,6 +92,8 @@ public enum AgentSignal: String, Codable, Equatable, Sendable, CaseIterable {
     case file
     /// Its processes used CPU.
     case cpu
+    /// A sleep interrupted it at work, and it has not shown itself since.
+    case resumed
 }
 
 /// The agent behind a trigger start, and why it counted as working. Only the
@@ -1145,14 +1153,15 @@ public final class PSAgentActivityMonitor: AgentActivityMonitoring, @unchecked S
                 guard let sample = byPid[pid], let agent = matched[pid] else { return nil }
                 // A background server's own CPU spikes while idle, so only the
                 // tool processes under it count.
-                let ownIdleCPU = isSharedServer(agent: agent, command: sample.command)
-                    ? sample.pcpu : 0
+                let sharedServer = isSharedServer(agent: agent, command: sample.command)
+                let ownIdleCPU = sharedServer ? sample.pcpu : 0
                 return AgentSession(
                     pid: pid, agent: agent, tty: sample.tty,
                     cpuPercent: evidenceOnly.contains(pid)
                         ? 0 : max(subtreeCPU(of: pid) - ownIdleCPU, 0),
                     origin: evidenceOnly.contains(pid) ? .ide : nil,
-                    evidenceOnly: evidenceOnly.contains(pid))
+                    evidenceOnly: evidenceOnly.contains(pid),
+                    sharedServer: sharedServer)
             }
     }
 
@@ -1237,6 +1246,10 @@ public final class PSAgentActivityMonitor: AgentActivityMonitoring, @unchecked S
 /// stretch (a long network wait) still reads as idle by design; the release
 /// grace the factory wraps this trigger in is what bridges those, not the
 /// thresholds.
+///
+/// Where a short CPU burst is known to mislead (a shared server, and just after
+/// a sleep or wake), ``AgentStartGate`` asks the CPU to last before it may
+/// start a session.
 public final class AgentActivityTrigger: Trigger {
     /// How far (percent of one core) the average must rise above the
     /// session's baseline to turn "working".
@@ -1282,6 +1295,10 @@ public final class AgentActivityTrigger: Trigger {
     /// See ``AgentRule/countWaitingAsWorking``.
     public let countWaitingAsWorking: Bool
     private var smoothing: [Int32: State] = [:]
+    private var startGate = AgentStartGate()
+    private let now: () -> Date
+    /// Seconds the Mac has been awake since boot.
+    private let uptime: () -> TimeInterval
     private var wasWorking = false
     private var lastScan: UInt64 = 0
 
@@ -1295,6 +1312,7 @@ public final class AgentActivityTrigger: Trigger {
     public private(set) var justWentIdle = false
 
     func discardObservations() {
+        startGate.discard(at: instant)
         smoothing.removeAll()
         sessionStates.removeAll()
         wasWorking = false
@@ -1313,10 +1331,18 @@ public final class AgentActivityTrigger: Trigger {
 
     public init(
         monitor: AgentActivityMonitoring = PSAgentActivityMonitor(),
-        countWaitingAsWorking: Bool = false
+        countWaitingAsWorking: Bool = false,
+        now: @escaping () -> Date = Date.init,
+        uptime: @escaping () -> TimeInterval = { ProcessInfo.processInfo.systemUptime }
     ) {
         self.monitor = monitor
         self.countWaitingAsWorking = countWaitingAsWorking
+        self.now = now
+        self.uptime = uptime
+    }
+
+    private var instant: AgentStartGate.Instant {
+        AgentStartGate.Instant(wall: now(), awake: uptime())
     }
 
     public var label: String { L("AI agent working") }
@@ -1333,11 +1359,17 @@ public final class AgentActivityTrigger: Trigger {
         }
         lastScan = snapshot.scan
         let sessions = snapshot.sessions
+        let instant = self.instant
+        // After a discard the monitor serves an empty placeholder until its
+        // first new scan.
+        if snapshot.scan != 0 || !sessions.isEmpty { startGate.beginScan(at: instant) }
         var next: [Int32: State] = [:]
         next.reserveCapacity(sessions.count)
+        var announced = false
         sessionStates = sessions.map { session in
+            let previous = smoothing[session.pid] ?? State()
             let stepped = Self.step(
-                smoothing[session.pid] ?? State(),
+                previous,
                 sample: session.cpuPercent,
                 freshEvidence: session.hasFreshEvidence,
                 hookState: session.hookState,
@@ -1345,16 +1377,21 @@ public final class AgentActivityTrigger: Trigger {
                 countWaitingAsWorking: countWaitingAsWorking,
                 evidenceOnly: session.evidenceOnly
             )
-            next[session.pid] = stepped
-            let signal: AgentSignal? = !stepped.isWorking ? nil
+            let verdict = startGate.judge(
+                session, previous: previous, stepped: stepped, at: instant)
+            next[session.pid] = verdict.state
+            announced = announced || verdict.announces
+            let isWorking = verdict.state.isWorking || verdict.resumed
+            let signal: AgentSignal? = !isWorking ? nil
+                : verdict.resumed ? .resumed
                 : session.hookState != nil ? .hook
                 : session.hasFreshEvidence ? .file : .cpu
-            return SessionState(session: session, isWorking: stepped.isWorking, signal: signal)
+            return SessionState(session: session, isWorking: isWorking, signal: signal)
         }
         smoothing = next
-        let working = sessionStates.contains { $0.isWorking }
-        justWentIdle = wasWorking && !working
-        wasWorking = working
+        startGate.keepReadings(of: Set(next.keys))
+        justWentIdle = wasWorking && !announced
+        wasWorking = announced
     }
 
     public func isSatisfied() -> Bool {

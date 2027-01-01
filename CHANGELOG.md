@@ -12,6 +12,10 @@ Versions follow [Semantic Versioning](https://semver.org).
 
 ### Fixed
 
+- Short CPU bursts no longer start an agent session under `opencode serve`,
+  or from any agent in the minute after a sleep or wake: the CPU has to stay
+  busy across several scans. Hooks and session writes still start at once,
+  and an agent interrupted by a sleep keeps the Mac awake while it resumes.
 - OpenCode reconnecting its MCP servers no longer counts as agent work. The
   tool lists it stores on each reconnect are ignored, like its model catalog.
 - An idle OpenCode background server (`opencode serve`) no longer keeps the
