@@ -12,6 +12,8 @@ Versions follow [Semantic Versioning](https://semver.org).
 
 ### Fixed
 
+- OpenCode reconnecting its MCP servers no longer counts as agent work. The
+  tool lists it stores on each reconnect are ignored, like its model catalog.
 - An idle OpenCode background server (`opencode serve`) no longer keeps the
   Mac awake. Its own CPU spikes and its periodic model catalog refresh are
   ignored. Tool processes and session writes still count as work.

@@ -335,6 +335,11 @@ func opencodeServerIgnoresItsOwnCPU(agent: String) {
 
 /// A real SQLite store holding one catalog row, last written at `modified`.
 private func opencodeStore(catalogAt: Date, modified: Date) throws -> String {
+    try opencodeStore(rows: [("models-dev:v10:catalog", catalogAt)], modified: modified)
+}
+
+/// A real SQLite store holding these `kv` rows, last written at `modified`.
+private func opencodeStore(rows: [(key: String, at: Date)], modified: Date) throws -> String {
     let directory = FileManager.default.temporaryDirectory
         .appendingPathComponent("opencode-\(UUID().uuidString)", isDirectory: true)
     try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -342,9 +347,11 @@ private func opencodeStore(catalogAt: Date, modified: Date) throws -> String {
     var handle: OpaquePointer?
     defer { sqlite3_close(handle) }
     #expect(sqlite3_open(database, &handle) == SQLITE_OK)
-    let milliseconds = Int64(catalogAt.timeIntervalSince1970 * 1000)
     let script = "CREATE TABLE kv (key TEXT PRIMARY KEY, value TEXT, time_updated INTEGER);"
-        + "INSERT INTO kv VALUES ('models-dev:v10:catalog', '{}', \(milliseconds));"
+        + rows.map { row in
+            let milliseconds = Int64(row.at.timeIntervalSince1970 * 1000)
+            return "INSERT INTO kv VALUES ('\(row.key)', '{}', \(milliseconds));"
+        }.joined()
     #expect(sqlite3_exec(handle, script, nil, nil, nil) == SQLITE_OK)
     try FileManager.default.setAttributes(
         [.modificationDate: modified], ofItemAtPath: database)
@@ -366,6 +373,59 @@ private func opencodeStore(catalogAt: Date, modified: Date) throws -> String {
     defer { try? FileManager.default.removeItem(atPath: directory) }
     #expect(PSAgentActivityMonitor.opencodeStoreWrite(
         environment: ["OPENCODE_DATA_DIR": directory]) == written)
+}
+
+private func opencodeWrite(rows: [(key: String, at: Date)], modified: Date) throws -> Date? {
+    let directory = try opencodeStore(rows: rows, modified: modified)
+    defer { try? FileManager.default.removeItem(atPath: directory) }
+    return PSAgentActivityMonitor.opencodeStoreWrite(
+        environment: ["OPENCODE_DATA_DIR": directory])
+}
+
+@Test func opencodeMCPReconnectIsNotAgentWork() throws {
+    let reconnected = Date(timeIntervalSince1970: 1_800_000_000)
+    let rows = [
+        ("models-dev:v10:catalog", reconnected.addingTimeInterval(-3600)),
+        ("mcp/tools/0a1b", reconnected.addingTimeInterval(-60)),
+        ("mcp/tools/f9e8", reconnected),
+    ]
+    #expect(try opencodeWrite(rows: rows, modified: reconnected) == nil)
+    #expect(try opencodeWrite(rows: rows, modified: reconnected.addingTimeInterval(2)) == nil)
+}
+
+@Test func opencodeCatalogRefreshAfterAReconnectIsStillHousekeeping() throws {
+    let refreshed = Date(timeIntervalSince1970: 1_800_000_000)
+    let rows = [
+        ("mcp/tools/0a1b", refreshed.addingTimeInterval(-600)),
+        ("models-dev:v10:catalog", refreshed),
+    ]
+    #expect(try opencodeWrite(rows: rows, modified: refreshed) == nil)
+}
+
+@Test func opencodeWriteAfterAReconnectIsAgentWork() throws {
+    let reconnected = Date(timeIntervalSince1970: 1_800_000_000)
+    let written = reconnected.addingTimeInterval(3)
+    #expect(try opencodeWrite(
+        rows: [("mcp/tools/0a1b", reconnected)], modified: written) == written)
+}
+
+@Test(arguments: ["session/abc", "mcp/auth/abc", "mcp/tools", "mcp/tools0", "models-dev;"])
+func opencodeWriteMatchingAnyOtherRowIsAgentWork(key: String) throws {
+    let written = Date(timeIntervalSince1970: 1_800_000_000)
+    #expect(try opencodeWrite(rows: [(key, written)], modified: written) == written)
+}
+
+@Test func opencodeWriteWithoutAReadableKeyValueTableIsAgentWork() throws {
+    let directory = FileManager.default.temporaryDirectory
+        .appendingPathComponent("opencode-\(UUID().uuidString)", isDirectory: true)
+    try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: directory) }
+    let database = directory.appendingPathComponent("opencode.db")
+    try Data("not a database".utf8).write(to: database)
+    let written = Date(timeIntervalSince1970: 1_800_000_000)
+    try FileManager.default.setAttributes([.modificationDate: written], ofItemAtPath: database.path)
+    #expect(PSAgentActivityMonitor.opencodeStoreWrite(
+        environment: ["OPENCODE_DATA_DIR": directory.path]) == written)
 }
 
 @Test func sessionsSurviveAPpidCycleFromRacedPSOutput() {

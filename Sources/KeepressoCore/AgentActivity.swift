@@ -596,33 +596,37 @@ public final class PSAgentActivityMonitor: AgentActivityMonitoring, @unchecked S
         return candidates.compactMap { opencodeSessionWrite(in: $0) }.max()
     }
 
-    /// An idle OpenCode server rewrites its model catalog into the same
-    /// database every few minutes. A write made at that moment is housekeeping,
+    /// An idle OpenCode server writes to the same database on its own: it
+    /// refreshes its model catalog, and it stores each MCP server's tool list
+    /// every time it reconnects. A write made at that moment is housekeeping,
     /// not agent work.
     static func opencodeSessionWrite(in directory: String) -> Date? {
         guard let written = newestSqliteStoreWrite(in: directory, basename: "opencode.db")
         else { return nil }
         let database = (directory as NSString).appendingPathComponent("opencode.db")
-        if let refreshed = opencodeCatalogRefresh(database: database),
-           abs(written.timeIntervalSince(refreshed)) <= catalogWriteTolerance {
+        if let housekeeping = opencodeHousekeepingWrite(database: database),
+           abs(written.timeIntervalSince(housekeeping)) <= housekeepingWriteTolerance {
             return nil
         }
         return written
     }
 
-    static let catalogWriteTolerance: TimeInterval = 2
+    static let housekeepingWriteTolerance: TimeInterval = 2
 
-    /// When OpenCode last stored its model catalog, or `nil` when the database
-    /// can't be read or has no such row. The connection is read-only.
-    static func opencodeCatalogRefresh(database: String) -> Date? {
+    /// When OpenCode last stored its model catalog or an MCP tool list, or
+    /// `nil` when the database can't be read or has neither row. The
+    /// connection is read-only.
+    static func opencodeHousekeepingWrite(database: String) -> Date? {
         var handle: OpaquePointer?
         defer { sqlite3_close(handle) }
         guard sqlite3_open_v2(database, &handle, SQLITE_OPEN_READONLY, nil) == SQLITE_OK
         else { return nil }
         var statement: OpaquePointer?
         defer { sqlite3_finalize(statement) }
+        // Two key ranges, each ending one character past its prefix.
         let query = "SELECT max(time_updated) FROM kv "
-            + "WHERE key >= 'models-dev:' AND key < 'models-dev;'"
+            + "WHERE (key >= 'models-dev:' AND key < 'models-dev;') "
+            + "OR (key >= 'mcp/tools/' AND key < 'mcp/tools0')"
         guard sqlite3_prepare_v2(handle, query, -1, &statement, nil) == SQLITE_OK,
               sqlite3_step(statement) == SQLITE_ROW,
               sqlite3_column_type(statement, 0) == SQLITE_INTEGER
