@@ -115,3 +115,25 @@ import Foundation
     )
     #expect(stats.totalHeldSeconds == 600)
 }
+
+
+@Test func decisionLogCodecRoundTripsTheAgentCause() throws {
+    let event = PersistedSessionEvent(
+        date: Date(timeIntervalSince1970: 1_700_000_000),
+        began: true,
+        reason: "Triggers: AI agent working",
+        kind: .triggerFired,
+        agent: "opencode",
+        signal: .cpu
+    )
+    let line = try #require(DecisionLogCodec.encodeLine(event))
+    #expect(DecisionLogCodec.decode(line) == [event])
+}
+
+@Test func decisionLogCodecReadsEntriesWrittenWithoutAnAgentCause() throws {
+    let line = Data(#"{"date":"2026-12-31T23:00:00Z","began":true,"reason":"old","kind":"triggerFired"}"#.utf8)
+    let decoded = try #require(DecisionLogCodec.decode(line).first)
+    #expect(decoded.reason == "old")
+    #expect(decoded.agent == nil)
+    #expect(decoded.signal == nil)
+}

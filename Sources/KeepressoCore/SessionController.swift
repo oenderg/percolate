@@ -158,6 +158,10 @@ public final class SessionController {
     /// generic message.
     public var triggerDescriber: (() -> String?)?
 
+    /// The agent behind a trigger start, recorded in the ``log`` beside the
+    /// description. `nil` (or a `nil` return) records none.
+    public var triggerAgentCause: (() -> AgentCause?)?
+
     private let assertions: PowerAsserting
     private let reminder: ReminderNotifying?
     private let activity: ActivitySimulating
@@ -1043,11 +1047,14 @@ public final class SessionController {
             remindersFired = 0
             lastActivityPokeAt = nil
             let detail = triggerDescriber?().map { L("Triggers: %@", $0) }
+            let cause = triggerAgentCause?()
             log.record(
                 began: true,
                 reason: detail ?? L("Trigger conditions met"),
                 kind: .triggerFired,
                 batteryPercent: lastBatteryPercent,
+                agent: cause?.agent,
+                signal: cause?.signal,
                 at: instant
             )
         } else if !want, isActive {

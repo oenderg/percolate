@@ -37,6 +37,10 @@ public struct SessionEvent: Equatable, Identifiable, Sendable {
     public var kind: SessionEventKind?
     /// Battery percent at event time when discharging, for awake stats.
     public var batteryPercent: Int?
+    /// The agent behind a trigger start, when an agent rule contributed.
+    public var agent: String?
+    /// Why that agent counted as working.
+    public var signal: AgentSignal?
 
     public init(
         id: Int,
@@ -44,7 +48,9 @@ public struct SessionEvent: Equatable, Identifiable, Sendable {
         began: Bool,
         reason: String,
         kind: SessionEventKind? = nil,
-        batteryPercent: Int? = nil
+        batteryPercent: Int? = nil,
+        agent: String? = nil,
+        signal: AgentSignal? = nil
     ) {
         self.id = id
         self.date = date
@@ -52,6 +58,8 @@ public struct SessionEvent: Equatable, Identifiable, Sendable {
         self.reason = reason
         self.kind = kind
         self.batteryPercent = batteryPercent
+        self.agent = agent
+        self.signal = signal
     }
 }
 
@@ -86,7 +94,9 @@ public final class DecisionLog {
                 began: item.began,
                 reason: item.reason,
                 kind: item.kind,
-                batteryPercent: item.batteryPercent
+                batteryPercent: item.batteryPercent,
+                agent: item.agent,
+                signal: item.signal
             )
         }
         nextID = events.count
@@ -97,6 +107,8 @@ public final class DecisionLog {
         reason: String,
         kind: SessionEventKind? = nil,
         batteryPercent: Int? = nil,
+        agent: String? = nil,
+        signal: AgentSignal? = nil,
         at date: Date
     ) {
         let event = SessionEvent(
@@ -105,7 +117,9 @@ public final class DecisionLog {
             began: began,
             reason: reason,
             kind: kind,
-            batteryPercent: batteryPercent
+            batteryPercent: batteryPercent,
+            agent: agent,
+            signal: signal
         )
         events.append(event)
         nextID += 1

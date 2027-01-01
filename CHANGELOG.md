@@ -5,6 +5,11 @@ Versions follow [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+### Added
+
+- The decision log file records which agent started a session and whether a
+  hook, a session write or CPU use counted it as working.
+
 ### Fixed
 
 - An idle OpenCode background server (`opencode serve`) no longer keeps the

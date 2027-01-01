@@ -177,6 +177,7 @@ final class AppModel {
             self?.refreshTriggerObservations() ?? true
         }
         applyTriggerGate()
+        session.triggerAgentCause = { [weak self] in self?.gate.agentCause() }
         session.triggerDescriber = { [weak self] in
             guard let self, let states = self.ruleStates() else { return nil }
             let held = self.gate.contributingRules(in: states).map(\.label)

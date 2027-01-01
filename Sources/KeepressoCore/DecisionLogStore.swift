@@ -10,19 +10,26 @@ public struct PersistedSessionEvent: Codable, Equatable, Sendable {
     /// Battery charge percent (0-100) when the event was recorded, or `nil`
     /// when on AC / unknown. Paired start/stop samples give consumption.
     public var batteryPercent: Int?
+    /// The agent behind a trigger start; absent on other and older entries.
+    public var agent: String?
+    public var signal: AgentSignal?
 
     public init(
         date: Date,
         began: Bool,
         reason: String,
         kind: SessionEventKind? = nil,
-        batteryPercent: Int? = nil
+        batteryPercent: Int? = nil,
+        agent: String? = nil,
+        signal: AgentSignal? = nil
     ) {
         self.date = date
         self.began = began
         self.reason = reason
         self.kind = kind
         self.batteryPercent = batteryPercent
+        self.agent = agent
+        self.signal = signal
     }
 
     public init(_ event: SessionEvent, batteryPercent: Int? = nil) {
@@ -31,6 +38,8 @@ public struct PersistedSessionEvent: Codable, Equatable, Sendable {
         self.reason = event.reason
         self.kind = event.kind
         self.batteryPercent = batteryPercent
+        self.agent = event.agent
+        self.signal = event.signal
     }
 }
 

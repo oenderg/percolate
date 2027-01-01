@@ -77,6 +77,29 @@ public struct AgentSession: Equatable, Hashable, Sendable {
     }
 }
 
+/// What made an agent count as working, for the decision log. Listed strongest
+/// first.
+public enum AgentSignal: String, Codable, Equatable, Sendable, CaseIterable {
+    /// An installed lifecycle hook reported it.
+    case hook
+    /// The agent's own session data was just written.
+    case file
+    /// Its processes used CPU.
+    case cpu
+}
+
+/// The agent behind a trigger start, and why it counted as working. Only the
+/// command name and the signal: no paths, arguments or session ids.
+public struct AgentCause: Equatable, Sendable {
+    public var agent: String
+    public var signal: AgentSignal
+
+    public init(agent: String, signal: AgentSignal) {
+        self.agent = agent
+        self.signal = signal
+    }
+}
+
 /// The set of agent sessions detected in one scan.
 public struct AgentSnapshot: Equatable, Sendable {
     public var sessions: [AgentSession]
@@ -1247,6 +1270,8 @@ public final class AgentActivityTrigger: Trigger {
     public struct SessionState: Equatable {
         public let session: AgentSession
         public let isWorking: Bool
+        /// Why it counts as working, `nil` while it does not.
+        public internal(set) var signal: AgentSignal? = nil
     }
 
     private let monitor: AgentActivityMonitoring
@@ -1317,7 +1342,10 @@ public final class AgentActivityTrigger: Trigger {
                 evidenceOnly: session.evidenceOnly
             )
             next[session.pid] = stepped
-            return SessionState(session: session, isWorking: stepped.isWorking)
+            let signal: AgentSignal? = !stepped.isWorking ? nil
+                : session.hookState != nil ? .hook
+                : session.hasFreshEvidence ? .file : .cpu
+            return SessionState(session: session, isWorking: stepped.isWorking, signal: signal)
         }
         smoothing = next
         let working = sessionStates.contains { $0.isWorking }
@@ -1327,6 +1355,16 @@ public final class AgentActivityTrigger: Trigger {
 
     public func isSatisfied() -> Bool {
         sessionStates.contains { $0.isWorking }
+    }
+
+    /// The working session with the strongest signal, or `nil` when none works.
+    var cause: AgentCause? {
+        let strength = AgentSignal.allCases
+        return sessionStates
+            .compactMap { state in
+                state.signal.map { AgentCause(agent: state.session.agent, signal: $0) }
+            }
+            .min { strength.firstIndex(of: $0.signal)! < strength.firstIndex(of: $1.signal)! }
     }
 
     static func step(

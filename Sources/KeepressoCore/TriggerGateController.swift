@@ -206,6 +206,24 @@ public final class TriggerGateController {
         return false
     }
 
+    /// The strongest agent signal among the rules holding the gate open, for
+    /// the decision log, or `nil` when no agent rule contributes.
+    public func agentCause() -> AgentCause? {
+        guard let engine else { return nil }
+        let triggers = engine.triggers
+        let causes = engine.matchingGroupRanges(triggers.map { $0.isSatisfied() })
+            .joined()
+            .compactMap { index -> AgentCause? in
+                let trigger = triggers[index]
+                let inner = (trigger as? GracePeriodTrigger)?.wrappedTrigger ?? trigger
+                return (inner as? AgentActivityTrigger)?.cause
+            }
+        let strength = AgentSignal.allCases
+        return causes.min {
+            strength.firstIndex(of: $0.signal)! < strength.firstIndex(of: $1.signal)!
+        }
+    }
+
     /// Whether any live agent-activity trigger flipped from working to idle
     /// on its most recent ``Trigger/tick()``. The host reads this after
     /// reconcile to fire the agent-idle outbound hook. False when gating is
